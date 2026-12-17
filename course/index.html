@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ШІ-асистенти · курс Академії Viatec</title>
+<meta name="description" content="Курс Академії Viatec «ШІ-асистенти: які, навіщо і як»">
+<meta name="claude:search" content="Онлайн-курс «ШІ-асистенти: які, навіщо і як» Академії Viatec у вигляді веб-підручника. Ліворуч меню уроків і розділів із прогресом, праворуч текст уроку з картками, таблицями, вправами з прихованими відповідями, практикою з галочками та квізом. Чотири уроки: що таке асистент, де зробити безкоштовно, як писати інструкцію, які файли давати.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600..800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5FF,#13112A);--paper:light-dark(#FFFFFF,#1E1B3D);--ink:light-dark(#1B1740,#EEEBFF);--mu:light-dark(#4B4870,#C4BEEA);--line:light-dark(#E4E0F5,#332E5E);--v:light-dark(#6A44F2,#9B82FF);--vd:light-dark(#4C2BC9,#B7A6FF);--vt:light-dark(#ECE7FF,#2A2452);--c:light-dark(#B8392A,#FF8E7E);--ct:light-dark(#FFE6E1,#3A2230);--m:light-dark(#0E7A63,#5FD6B6);--mt:light-dark(#DDF5EE,#16332E);--side:#1B1740;--acc:#FF6B57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Exo 2',Tahoma,sans-serif;line-height:1.12;margin:0}
+button{font:inherit;cursor:pointer}a{color:var(--vd)}
+.scroll{overflow-x:auto}html{scroll-padding-top:24px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#E9E5FF;padding:26px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side .brand{font-size:13px;color:#CFC8F5}.side .ttl{font-size:24px;color:#fff;margin:4px 0 16px}
+.prog{font-size:14px}.bar{height:8px;background:#3A2F7A;border-radius:9px;margin:8px 0 20px}.bar i{display:block;height:8px;border-radius:9px;background:var(--acc);width:0;transition:width .4s}
+.ls{display:block;width:100%;text-align:left;border:0;background:transparent;color:#E9E5FF;padding:11px 14px;border-radius:14px;margin-bottom:6px}
+.ls b{display:block;font-size:15px}.ls span{font-size:13px;opacity:.8}
+.ls:hover{background:#2A2452}.ls.on{background:#6A44F2;color:#fff}.ls.done b::after{content:" · пройдено";color:#FFC9BF;font-weight:700;font-size:12px}
+.ls[disabled]{opacity:.45;cursor:default}
+.sub{list-style:none;margin:4px 0 12px;padding:0 0 0 14px;font-size:14px}
+.sub a{display:block;color:#CFC8F5;text-decoration:none;padding:4px 0}.sub a.cur{color:#FFC9BF;font-weight:800}
+.fs{margin-top:14px;width:100%;border:2px solid #4A3F9A;background:transparent;color:#E9E5FF;border-radius:12px;padding:9px}
+.mtop{display:none}
+main{padding:40px clamp(18px,4vw,64px) 80px;max-width:1180px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.mtop{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--side);color:#fff;padding:10px 14px}.mtop select{flex:1;font:16px 'Nunito',sans-serif;padding:8px;border-radius:10px;border:0}.mtop .mb{height:6px;width:70px;background:#3A2F7A;border-radius:9px}.mtop .mb i{display:block;height:6px;border-radius:9px;background:var(--acc)}}
+</style>
+<div class="mtop"><b>ШІ-асистенти</b><select id="msel" aria-label="Вибір уроку"></select><div class="mb"><i id="mbar"></i></div></div>
+<div class="app">
+<nav class="side" aria-label="Уроки курсу">
+<div class="brand">Академія Viatec · ШІ в роботі</div>
+<h2 class="ttl">ШІ-асистенти</h2>
+<div class="prog" id="ptxt">Пройдено 0 з 4</div><div class="bar"><i id="pbar"></i></div>
+<div id="lnav"></div>
+<button class="fs" id="fs" type="button">На весь екран</button>
+</nav>
+<main id="main"></main>
+</div>
+
+<style>
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;background:linear-gradient(135deg,#1B1740,#3A2694 55%,#6A44F2);color:#F3F0FF;border-radius:32px;padding:clamp(24px,4vw,52px)}
+.hero h1{font-size:clamp(32px,4.4vw,52px);color:#fff;margin:10px 0 14px}.hero p{color:#CFC8F5;font-size:19px;margin:0 0 22px}
+.hero .ey{color:#FFC9BF;font-weight:800;font-size:15px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{padding:14px 18px;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.14);margin:0;animation:rise .5s ease-out both}
+.msg.me{align-self:flex-end;background:#FF6B57;color:#1B1740;font-weight:700;border-radius:22px 22px 6px 22px}
+.msg:nth-child(2){animation-delay:.3s}.msg:nth-child(3){animation-delay:.6s}
+.go{display:inline-block;background:#FF6B57;color:#1B1740;font-weight:800;border:0;padding:13px 24px;border-radius:99px;text-decoration:none}
+.go.v{background:var(--v);color:#fff}
+a.go{color:#1B1740}a.go.v{color:#fff}.txt,.bubble,.srow .s,td{overflow-wrap:anywhere}
+.lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:30px 0}
+.lc{background:var(--paper);border-radius:22px 22px 22px 6px;padding:22px;box-shadow:0 8px 24px rgba(43,25,120,.08);display:flex;flex-direction:column;gap:8px;border:0;text-align:left;color:var(--ink)}
+.lc .n{font-weight:800;color:var(--vd);font-size:14px}.lc h3{font-size:20px}.lc p{margin:0;color:var(--mu);font-size:15px}
+.lc .st{margin-top:auto;font-weight:800;font-size:14px;color:var(--m)}.lc[disabled]{opacity:.55}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}.go.big{font-size:18px;padding:15px 28px}
+.ghost.lt{border-color:rgba(255,255,255,.4);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0 8px}
+.facts div{background:var(--paper);border-radius:20px;padding:18px 20px;box-shadow:0 6px 18px rgba(43,25,120,.06)}
+.facts b{display:block;font-family:'Exo 2',sans-serif;font-size:30px;color:var(--v)}.facts span{color:var(--mu);font-size:15px}
+.hs{padding:34px 0 6px}.hs h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}.g2 p{margin:0;font-size:18px;color:var(--mu)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.who div{background:var(--paper);border-radius:22px 22px 22px 6px;padding:20px;box-shadow:0 6px 18px rgba(43,25,120,.06);color:var(--mu)}
+.who b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.plan{display:flex;flex-direction:column;gap:12px}
+.pl{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:18px;align-items:start;background:var(--paper);border-radius:22px 22px 22px 6px;padding:18px 22px;text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(43,25,120,.06)}
+.pl.off{opacity:.6}.pn{width:56px;height:56px;border-radius:50%;background:var(--v);color:#fff;font:800 24px 'Exo 2',sans-serif;display:flex;align-items:center;justify-content:center}
+.pl h3{font-size:20px;margin-bottom:6px}.pl ul{margin:0;padding-left:20px;color:var(--mu);font-size:16px}.ps{font-weight:800;color:var(--m);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.pl{grid-template-columns:44px minmax(0,1fr)}.pn{width:44px;height:44px;font-size:20px}.ps{grid-column:2}}
+.cta{margin-top:40px;background:var(--vt);border-radius:28px;padding:clamp(22px,4vw,44px);text-align:center}.cta h2{font-size:32px;margin-bottom:8px}.cta p{color:var(--mu);margin:0 0 18px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.how div{background:var(--paper);box-shadow:0 6px 18px rgba(43,25,120,.06);border-radius:18px;padding:16px}
+</style>
+
+<style>
+/* lesson content (classes from the slides) */
+.lhead{margin-bottom:10px}.lhead .ey{font-weight:800;color:var(--vd)}.lhead h1{font-size:clamp(32px,4vw,46px);margin:6px 0 12px}.lhead p{color:var(--mu);font-size:19px;margin:0;max-width:800px}
+.blk{padding:34px 0;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.blk h2{font-size:clamp(24px,2.8vw,32px)}
+.eyebrow{margin:0;font-weight:800;color:var(--vd);font-size:15px}
+.blk p{margin:0}.lead{color:var(--mu);font-size:18px}
+.grid2,.grid3,.grid4,.row,.ba{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+.grid4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bubble{background:var(--paper);border-radius:22px 22px 22px 6px;padding:20px 22px;box-shadow:0 8px 22px rgba(43,25,120,.07);display:flex;flex-direction:column;gap:8px}
+.bubble.v{background:var(--vt)}.bubble.c{background:var(--ct)}.bubble.m{background:var(--mt)}
+.bubble h3{font-size:19px}.txt{color:var(--mu)}
+.big{font-family:'Exo 2',sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--v)}.big.c{color:var(--c)}.big.m{color:var(--m)}
+.step{font-family:'Exo 2',sans-serif;font-weight:800;color:var(--vd);font-size:15px}
+.tag{align-self:flex-start;display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--vt);color:var(--vd)}
+.tag.c{background:var(--ct);color:var(--c)}.tag.m{background:var(--mt);color:var(--m)}
+.prompt{background:#1B1740;color:#EDEBFF;border-radius:20px 20px 20px 6px;padding:20px 22px;font-size:16px;line-height:1.6;position:relative}
+.prompt .k{color:#FFC9BF;font-weight:800}
+.cp{position:absolute;top:10px;right:10px;border:0;background:#3A2F7A;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
+.note{background:var(--ct);border-left:8px solid var(--acc);border-radius:0 16px 16px 0;padding:14px 18px}
+.note.m{background:var(--mt);border-left-color:#2BB89A}.note.v{background:var(--vt);border-left-color:var(--v)}
+.story{background:var(--paper);border:2px dashed var(--line);border-radius:20px;padding:18px 22px;color:var(--mu)}
+.bad,.good{border-radius:20px 20px 20px 6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.bad{background:var(--ct)}.good{background:var(--mt)}
+ul.ticks{margin:0;padding-left:22px}
+table.t{border-collapse:collapse;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;font-size:16px;min-width:560px}
+table.t th{background:#1B1740;color:#F3F0FF;text-align:left;padding:12px 14px;font-family:'Exo 2',sans-serif}
+table.t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.steps{display:flex;flex-direction:column;gap:10px}
+.srow{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:16px 16px 16px 6px;padding:12px 16px;box-shadow:0 4px 14px rgba(43,25,120,.06)}
+.srow .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--v);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0}
+.practice .srow{cursor:pointer}.practice .srow.ok{background:var(--mt)}.practice .srow.ok .n{background:var(--m)}
+.practice .srow .s::after{content:"";}
+.hint{font-size:14px;color:var(--mu)}
+.shotbox svg{max-width:100%;height:auto;display:block;margin:auto}
+.blk.dark{background:linear-gradient(135deg,#1B1740,#3A2694 55%,#6A44F2);color:#F3F0FF;border-radius:28px;padding:34px;border:0;margin:24px 0}
+.blk.dark .eyebrow{color:#FFC9BF}.blk.dark .lead{color:#CFC8F5}.big-h{font-size:clamp(26px,3.4vw,40px)!important}
+.ex-task{font-weight:700}
+details.ans{background:var(--vt);border-radius:16px;padding:12px 16px}
+details.ans summary{cursor:pointer;font-weight:800;color:var(--vd)}details.ans p{margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+</style>
+
+<style>
+/* quiz */
+.quiz{margin-top:34px;background:var(--paper);border-radius:28px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 30px rgba(43,25,120,.08)}
+.quiz h2{font-size:28px}.q{border-top:2px solid var(--line);padding:18px 0;display:flex;flex-direction:column;gap:10px}
+.q h3{font-size:18px;font-family:'Nunito',sans-serif;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:2px solid var(--v);background:transparent;color:var(--vd);font-weight:700;padding:10px 16px;border-radius:99px;min-height:44px;text-align:left}
+.opt.right{background:var(--m);border-color:var(--m);color:#fff}.opt.wrong{background:var(--c);border-color:var(--c);color:#fff}
+.opt[disabled]{cursor:default}
+.ex{display:none;border-radius:14px;padding:12px 16px;background:var(--mt)}.ex.bad2{background:var(--ct)}.ex.show{display:block}
+.res{margin-top:16px;font-weight:800;font-size:18px}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ghost{border:2px solid var(--line);background:transparent;color:var(--vd);font-weight:800;padding:12px 20px;border-radius:99px}
+.soon{background:var(--paper);border-radius:28px;padding:40px;text-align:center}
+</style>
+
+<template id="L1"><section class="blk" data-id="goals">
+<p class="eyebrow">Що ви отримаєте</p>
+<h2>Після уроку ви зможете</h2>
+<div class="grid2">
+<div class="bubble"><h3>Пояснити різницю</h3><p class="txt">Чим звичайний чат відрізняється від асистента і від агента — простими словами, без технічних термінів.</p></div>
+<div class="bubble c"><h3>Розібрати асистента на частини</h3><p class="txt">Назвати три складові будь-якого асистента: інструкцію, знання та інструменти.</p></div>
+<div class="bubble m"><h3>Знайти задачі-кандидати</h3><p class="txt">Оцінити свої робочі задачі за простою картою і вибрати ту, з якої варто почати.</p></div>
+<div class="bubble v"><h3>Описати свого асистента</h3><p class="txt">Заповнити «паспорт асистента» — основу, з якої ми зберемо його в наступних уроках.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="story">
+<p class="eyebrow">Історія з життя</p>
+<h2>Один день менеджерки Олени</h2>
+<div class="grid2">
+<div>
+<p class="story">Олена тричі на день просить ШІ підготувати відповідь клієнту про гарантію. Щоразу вона відкриває новий чат і заново пояснює: хто вона, які правила гарантії у Viatec, яким тоном пишемо клієнтам і чого не можна обіцяти.</p>
+<p class="story">Одного разу Олена поспішала і забула написати «не обіцяй строків». ШІ ввічливо пообіцяв клієнту заміну за 3 дні — такого в регламенті немає. Довелося перепрошувати.</p>
+</div>
+<div>
+<p class="step">Що Олена копіює в кожен новий чат</p>
+<div class="prompt">Я менеджерка компанії Viatec, ми дистриб’ютор систем безпеки. Пишемо клієнтам на «Ви», ввічливо й коротко. Ось наші правила гарантії: [довгий текст]. Не обіцяй строків і компенсацій. Відповідь — до 120 слів. А тепер ось лист клієнта…</div>
+<p class="note v">Цей текст можна написати <b>один раз</b> — і він працюватиме в кожній розмові. Це і є асистент.</p>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="problem">
+<p class="eyebrow">Знайома ситуація?</p>
+<h2>Щоразу пояснюєте ШІ одне й те саме</h2>
+<div class="row">
+<div class="bubble"><p class="big c">5–10 хв</p><h3>на «розгін» кожного чату</h3><p class="txt">Хто ви, яка компанія, який тон листів, які правила знижок, у якому вигляді потрібна відповідь…</p></div>
+<div class="bubble"><p class="big c">×20</p><h3>разів на місяць</h3><p class="txt">Та сама задача повторюється: КП, відповіді клієнтам, звіти, пояснення новачкам.</p></div>
+<div class="bubble"><p class="big c">≈3 год</p><h3>щомісяця на повтори</h3><p class="txt">І результат щоразу трохи інший: забули згадати правило — ШІ його не знав.</p></div>
+</div>
+<p class="note v"><b>Асистент розв’язує саме це:</b> ви один раз пояснюєте ШІ правила гри — і далі він пам’ятає їх у кожній розмові.</p>
+
+</section>
+
+<section class="blk" data-id="levels">
+<p class="eyebrow">Три рівні</p>
+<h2>Чат, асистент, агент — у чому різниця</h2>
+<div class="grid3">
+<div class="bubble"><span class="tag">Рівень 1</span><h3>Звичайний чат</h3><p class="txt">Розумний співрозмовник «з нуля». Нічого не знає про вас, поки не розкажете. Кожен новий чат — чистий аркуш.</p><p class="txt"><b>Як колега, якого бачите вперше.</b></p></div>
+<div class="bubble v"><span class="tag">Рівень 2</span><h3>Асистент</h3><p class="txt">Той самий ШІ, але налаштований під одну задачу: має постійну інструкцію і ваші файли. Пам’ятає правила в кожній розмові.</p><p class="txt"><b>Як колега, якого вже навчили.</b></p></div>
+<div class="bubble c"><span class="tag c">Рівень 3</span><h3>Агент</h3><p class="txt">Асистент, якому дали «руки»: сам шукає, відкриває сервіси, виконує кілька кроків поспіль і приносить готовий результат.</p><p class="txt"><b>Як колега з доступами і дорученням.</b></p></div>
+</div>
+<p class="note m">У цьому курсі головне — <b>рівень 2</b>. Він безкоштовний, безпечний і дає найбільше користі новачкам. Агентів торкнемося в кінці курсу.</p>
+
+</section>
+
+<section class="blk" data-id="formula">
+<p class="eyebrow">Головна формула курсу</p>
+<h2>Асистент = інструкція + знання + інструменти</h2>
+<div class="row">
+<div class="bubble v"><h3>Інструкція</h3><p class="txt">Хто він, для кого працює, що робить і чого не робить, як відповідає.</p><p class="txt"><b>«Як працювати»</b></p></div>
+<p class="big">+</p>
+<div class="bubble c"><h3>Знання</h3><p class="txt">Ваші файли: прайс, регламент, шаблон КП, відповіді на часті питання.</p><p class="txt"><b>«На що спиратися»</b></p></div>
+<p class="big">+</p>
+<div class="bubble m"><h3>Інструменти</h3><p class="txt">Що він уміє робити, крім тексту: шукати в інтернеті, читати пошту, створювати документ.</p><p class="txt"><b>«Чим діяти»</b></p></div>
+</div>
+<p class="note v">Ця формула однакова в ChatGPT, Claude, Gemini і Copilot. Кнопки змінюються щопів року — <b>принцип лишається</b>. Тому вчимо принцип.</p>
+
+</section>
+
+<section class="blk" data-id="analogy">
+<p class="eyebrow">Простими словами</p>
+<h2>Асистент — як новий працівник, якого ви навчили</h2>
+<p class="lead">Уявіть розумного новачка у відділі: він швидко пише й рахує, але нічого не знає про Viatec. Що ви дасте йому в перший день? Те саме потрібно і ШІ.</p>
+<table class="t">
+<tr><th>Новому працівнику</th><th>Асистенту</th><th>Навіщо</th></tr>
+<tr><td><b>Посадова інструкція</b></td><td>Інструкція</td><td>Щоб знав, що робить, для кого і де межі</td></tr>
+<tr><td><b>Папка з документами</b></td><td>Знання (файли)</td><td>Щоб відповідав за правилами Viatec, а не «з інтернету»</td></tr>
+<tr><td><b>Доступи до програм</b></td><td>Інструменти</td><td>Щоб міг не лише порадити, а й знайти, порахувати, створити</td></tr>
+<tr><td><b>Наставник, що перевіряє</b></td><td>Ви</td><td>Новачок помиляється, а за результат відповідає команда</td></tr>
+</table>
+
+</section>
+
+<section class="blk" data-id="instr">
+<p class="eyebrow">Складова 1 · Інструкція</p>
+<h2>Інструкція — це «посадова» асистента</h2>
+<p class="lead">Текст, який ШІ враховує <b>в кожній розмові</b>. Добра інструкція відповідає на шість питань.</p>
+<table class="t">
+<tr><th>Питання</th><th>Що написати</th><th>Навіщо це асистенту</th></tr>
+<tr><td><b>Хто ти?</b></td><td>Роль: «Ти — помічник менеджера з гарантії»</td><td>Задає рівень знань і стиль</td></tr>
+<tr><td><b>Для кого?</b></td><td>Хто користуватиметься: менеджери, новачки, партнери</td><td>Пояснює, наскільки просто писати</td></tr>
+<tr><td><b>Що робиш?</b></td><td>Одна головна задача, коротко</td><td>Тримає фокус, не розпорошується</td></tr>
+<tr><td><b>Чого не робиш?</b></td><td>Межі: не обіцяти, не вирішувати за людину</td><td>Захищає від небезпечних відповідей</td></tr>
+<tr><td><b>Який формат?</b></td><td>Лист, таблиця, список; довжина; тон</td><td>Результат щоразу однаковий</td></tr>
+<tr><td><b>Що, як бракує даних?</b></td><td>«Спершу постав одне уточнювальне питання»</td><td>Замість вигадок — уточнення</td></tr>
+</table>
+
+</section>
+
+<section class="blk" data-id="instr-demo">
+<p class="eyebrow">Приклад · готова інструкція</p>
+<h2>Так виглядає інструкція «Гарантійного помічника»</h2>
+<div class="grid2">
+<div class="prompt"><span class="k">Ти —</span> помічник менеджера компанії Viatec з відповідей клієнтам про гарантію і повернення.<br><span class="k">Працюєш для</span> менеджерів відділу продажів, які пересилають тобі листи клієнтів.<br><span class="k">Робиш:</span> готуєш чернетку відповіді, спираючись лише на файл «Регламент гарантії».<br><span class="k">Не робиш:</span> не обіцяєш строків, замін і компенсацій, яких немає в регламенті. Не вирішуєш спірні випадки — пишеш «потрібне рішення керівника».<br><span class="k">Формат:</span> лист до 120 слів, на «Ви», ввічливо і без канцеляриту.<br><span class="k">Якщо даних бракує</span> — спершу постав одне уточнювальне питання.</div>
+<div>
+<p class="note v"><b>Зверніть увагу 1.</b> Жодних складних слів — інструкцію пишуть як лист колезі.</p>
+<p class="note">
+<b>Зверніть увагу 2.</b> Половина тексту — про те, чого <b>не</b> робити. Саме це рятує від помилок, як в історії Олени.</p>
+<p class="note m"><b>Зверніть увагу 3.</b> Назва файлу в інструкції підказує асистенту, де шукати відповідь.</p>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="know">
+<p class="eyebrow">Складова 2 · Знання</p>
+<h2>Знання — це «папка», яку асистент завжди має під рукою</h2>
+<p class="lead">Файли, на які асистент спирається замість того, щоб вигадувати. Без них він відповідає «загальними словами».</p>
+<div class="grid4">
+<div class="bubble c"><h3>Регламенти</h3><p class="txt">Гарантія, повернення, доставка, порядок погоджень</p></div>
+<div class="bubble c"><h3>Шаблони</h3><p class="txt">КП, типові листи, структура звіту</p></div>
+<div class="bubble c"><h3>Довідники</h3><p class="txt">Прайс, лінійки брендів, характеристики</p></div>
+<div class="bubble c"><h3>Часті питання</h3><p class="txt">Готові відповіді, які вже погоджені</p></div>
+</div>
+<div class="grid2">
+<p class="note m"><b>Добре:</b> короткі, актуальні, зрозумілі файли з датою оновлення.</p>
+<p class="note"><b>Не можна:</b> файли з персональними даними клієнтів і комерційною таємницею — пригадайте класи даних з уроку 1.6.</p>
+</div>
+
+</section>
+
+<section class="blk" data-id="tools">
+<p class="eyebrow">Складова 3 · Інструменти</p>
+<h2>Інструменти — це «руки» асистента</h2>
+<p class="lead">Що асистент уміє робити, крім тексту. Для старту вистачає мінімуму.</p>
+<div class="grid3">
+<div class="bubble m"><h3>Пошук в інтернеті</h3><p class="txt">Знаходить свіжі новини про клієнта, ринок чи новинки брендів і дає посилання на джерела.</p><p class="txt"><b>Приклад:</b> «Що нового в компанії-клієнта за останній місяць?» — асистент знайде новини і покаже, звідки вони.</p></div>
+<div class="bubble m"><h3>Робота з файлами</h3><p class="txt">Читає таблицю, рахує підсумки, будує графік, створює документ чи презентацію.</p><p class="txt"><b>Приклад:</b> «Ось вивантаження продажів за квартал — порахуй по менеджерах і зроби короткий висновок».</p></div>
+<div class="bubble m"><h3>Робочі сервіси</h3><p class="txt">Пошта, календар, CRM, диск. Це вже крок до агента — і тут найбільше правил безпеки.</p><p class="txt"><b>Приклад:</b> «Знайди в моїй пошті листи клієнта за тиждень і склади короткий підсумок».</p></div>
+</div>
+<p class="note">Правило новачка: <b>чим більше «рук», тим більше відповідальності.</b> Ваш перший асистент — лише інструкція і файли, без доступу до пошти чи CRM.</p>
+
+</section>
+
+<section class="blk" data-id="how">
+<p class="eyebrow">Як це працює зсередини</p>
+<h2>Що відбувається, коли ви пишете асистенту</h2>
+<div class="grid4">
+<div class="bubble v"><p class="step">Крок 1</p><h3>Читає інструкцію</h3><p class="txt">Перш ніж відповідати, ШІ «перечитує» свою посадову: роль, межі, формат. Вам не треба її повторювати.</p></div>
+<div class="bubble c"><p class="step">Крок 2</p><h3>Шукає у файлах</h3><p class="txt">Знаходить у ваших документах шматок, що стосується питання: пункт регламенту, рядок прайсу, готову відповідь.</p></div>
+<div class="bubble m"><p class="step">Крок 3</p><h3>Діє, якщо треба</h3><p class="txt">Якщо в нього є інструменти і без них не обійтися — шукає в інтернеті чи рахує таблицю.</p></div>
+<div class="bubble v"><p class="step">Крок 4</p><h3>Відповідає за шаблоном</h3><p class="txt">Складає відповідь у форматі з інструкції: лист, таблиця, список — у тому тоні, який ви задали.</p></div>
+</div>
+<p class="note"><b>Важливо:</b> якщо у файлах немає відповіді, слабкий асистент вигадає, а добре налаштований — чесно скаже «у моїх документах цього немає» або перепитає. Цьому вчимо в уроці 3.</p>
+
+</section>
+
+<section class="blk" data-id="demo">
+<p class="eyebrow">Приклад · той самий запит</p>
+<h2>Звичайний чат проти асистента</h2>
+<div class="prompt"><span class="k">Запит:</span> «Клієнт питає, чи можна повернути реєстратор, який не підійшов за кількістю каналів. Підготуй відповідь».</div>
+<div class="grid2">
+<div class="bubble"><span class="tag c">Звичайний чат</span><p class="txt">«Шановний клієнте! Згідно із законодавством, ви можете повернути товар протягом 14 днів… Зверніться до продавця…»</p><ul class="ticks"><li>загальні слова, не ваші правила</li><li>не той тон</li><li>можливі неправдиві обіцянки</li></ul></div>
+<div class="bubble v"><span class="tag">Асистент</span><p class="txt">«Доброго дня! Повернути реєстратор можна, якщо збережено упаковку і комплектацію. Оформлення — через вашого менеджера, строки — за нашим регламентом…»</p><ul class="ticks"><li>спирається на ваш регламент</li><li>тон і формат компанії</li><li>перепитує, якщо бракує даних</li></ul></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="where">
+<p class="eyebrow">Де живуть асистенти · грудень 2026</p>
+<h2>У кожної платформи — своя назва</h2>
+<table class="t">
+<tr><th>Платформа</th><th>Як називається</th><th>Що важливо знати</th></tr>
+<tr><td><b>Claude</b></td><td>Проєкти</td><td>Інструкція + файли. У безкоштовному акаунті — до 5 проєктів.</td></tr>
+<tr><td><b>Gemini</b></td><td>Навички (skills)</td><td>З листопада 2026 замінюють Gems в особистих акаунтах; є і в безкоштовному плані.</td></tr>
+<tr><td><b>Copilot</b></td><td>Агенти</td><td>Створюються в Microsoft 365 Copilot Chat робочого акаунта.</td></tr>
+<tr><td><b>ChatGPT</b></td><td>Плагіни, проєкти</td><td>Власні GPT OpenAI закриває з 11 грудня 2026 — їх замінюють плагіни.</td></tr>
+</table>
+<p class="note v">Бачите в інтернеті інструкцію «як зробити свій GPT» або «створіть Gem»? Вона <b>вже застаріла</b>. Детально, з кнопками, — в уроці 2.</p>
+
+</section>
+
+<section class="blk" data-id="when">
+<p class="eyebrow">Коли асистент потрібен</p>
+<h2>Три ознаки задачі для асистента</h2>
+<div class="grid3">
+<div class="bubble v"><p class="big">1</p><h3>Повторюється</h3><p class="txt">Хоча б раз на тиждень. Якщо задача буває раз на рік — простіше звичайний чат.</p></div>
+<div class="bubble v"><p class="big">2</p><h3>Той самий контекст</h3><p class="txt">Щоразу потрібні ті самі правила, файли й пояснення, які ви вже втомилися копіювати.</p></div>
+<div class="bubble v"><p class="big">3</p><h3>Однаковий результат</h3><p class="txt">Відповідь має бути в одному форматі: лист, таблиця, КП, звіт за шаблоном.</p></div>
+</div>
+<p class="note m"><b>Є всі три ознаки — сміливо робіть асистента.</b> Є одна — достатньо гарного запиту за формулою з курсу 1.</p>
+
+</section>
+
+<section class="blk" data-id="whennot">
+<p class="eyebrow">Коли асистент не потрібен</p>
+<h2>Чотири випадки, де краще без асистента</h2>
+<div class="grid2">
+<div class="bubble c"><h3>Разова задача</h3><p class="txt">Привітання до ювілею колеги чи одноразовий аналіз. Налаштування займе більше часу, ніж сама задача.</p></div>
+<div class="bubble c"><h3>Потрібне рішення людини</h3><p class="txt">Знижка понад правила, конфлікт із клієнтом, кадрові питання. Асистент може підготувати варіанти — вирішуєте ви.</p></div>
+<div class="bubble c"><h3>Секретні дані</h3><p class="txt">Персональні дані клієнтів, договори, фінансові умови. Їх не завантажуємо в публічні сервіси.</p></div>
+<div class="bubble c"><h3>Немає правил</h3><p class="txt">Якщо ви самі не можете пояснити, як має бути, — асистент теж не зможе. Спершу домовтеся в команді.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="faq">
+<p class="eyebrow">Часті питання новачків</p>
+<h2>Що зазвичай питають про асистентів</h2>
+<div class="grid2">
+<div class="bubble"><h3>Асистент вчиться сам із моїх розмов?</h3><p class="txt">Ні, на це не розраховуйте. Його поведінку визначають інструкція і файли. Знайшли помилку — виправте інструкцію або оновіть файл, і асистент стане кращим для всіх розмов.</p></div>
+<div class="bubble"><h3>Це коштує грошей?</h3><p class="txt">Для старту — ні. Простого асистента можна зробити в безкоштовних акаунтах популярних сервісів. Обмеження є: кількість асистентів, повідомлень на день, розмір файлів. Деталі — в уроці 2.</p></div>
+<div class="bubble"><h3>Чи бачать інші мої розмови?</h3><p class="txt">Якщо ви поділилися асистентом, колеги отримують його інструкцію і файли, але ваші розмови з ним, як правило, бачите лише ви. Перед тим як ділитися, перевірте налаштування доступу.</p></div>
+<div class="bubble"><h3>Потрібно вміти програмувати?</h3><p class="txt">Ні. Асистента створюють звичайним текстом: ви пишете інструкцію, як листа колезі, і завантажуєте файли кнопкою. Найважливіше вміння — чітко пояснити, як має бути.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="ideas">
+<p class="eyebrow">Ідеї для Viatec</p>
+<h2>Які асистенти корисні в різних ролях</h2>
+<table class="t">
+<tr><th>Роль</th><th>Ідеї асистентів</th></tr>
+<tr><td><b>Продажі</b></td><td>Чернетка КП за шаблоном · відповіді на типові питання клієнтів · підготовка до зустрічі</td></tr>
+<tr><td><b>Техпідтримка</b></td><td>Перші кроки діагностики за інструкцією бренду · пояснення налаштувань простими словами</td></tr>
+<tr><td><b>Маркетинг</b></td><td>Пости в стилі компанії · опис товару за характеристиками · ідеї для розсилок</td></tr>
+<tr><td><b>Логістика, офіс</b></td><td>Типові листи постачальникам · зведення таблиць · нагадування за регламентом</td></tr>
+<tr><td><b>Навчання, HR</b></td><td>Наставник новачка: відповідає на питання за внутрішніми правилами</td></tr>
+<tr><td><b>Партнери</b></td><td>Підбір обладнання під об’єкт · пояснення різниці між моделями для кінцевого клієнта</td></tr>
+</table>
+
+</section>
+
+<section class="blk" data-id="score">
+<p class="eyebrow">Інструмент · карта оцінки</p>
+<h2>Оцініть задачу: 4 питання, до 8 балів</h2>
+<table class="t">
+<tr><th>Питання</th><th>0 балів</th><th>1 бал</th><th>2 бали</th></tr>
+<tr><td><b>Як часто?</b></td><td>Рідше разу на місяць</td><td>Кілька разів на місяць</td><td>Щотижня і частіше</td></tr>
+<tr><td><b>Скільки часу?</b></td><td>До 5 хвилин</td><td>5–20 хвилин</td><td>Понад 20 хвилин</td></tr>
+<tr><td><b>Наскільки однаково?</b></td><td>Щоразу по-різному</td><td>Частково схоже</td><td>За одним шаблоном</td></tr>
+<tr><td><b>Який ризик помилки?</b></td><td>Великий: гроші, договори, дані</td><td>Середній: можна виправити</td><td>Малий: чернетка для себе</td></tr>
+</table>
+<div class="grid3">
+<p class="note m"><b>6–8:</b> робимо асистента</p>
+<p class="note v"><b>3–5:</b> досить збереженого шаблону запиту</p>
+<p class="note"><b>0–2:</b> звичайний чат</p>
+</div>
+
+</section>
+
+<section class="blk" data-id="score-demo">
+<p class="eyebrow">Приклад · рахуємо разом</p>
+<h2>Три задачі менеджера — три різні рішення</h2>
+<table class="t">
+<tr><th>Задача</th><th>Часто</th><th>Час</th><th>Однаково</th><th>Ризик</th><th>Разом</th></tr>
+<tr><td><b>Відповіді клієнтам про гарантію</b></td><td>2</td><td>1</td><td>2</td><td>1</td><td><span class="tag m">6 · асистент</span></td></tr>
+<tr><td><b>Погодження знижки великому клієнту</b></td><td>1</td><td>2</td><td>0</td><td>0</td><td><span class="tag">3 · шаблон</span></td></tr>
+<tr><td><b>Привітання колеги з ювілеєм</b></td><td>0</td><td>0</td><td>0</td><td>2</td><td><span class="tag c">2 · чат</span></td></tr>
+</table>
+<p class="note v"><b>Зверніть увагу:</b> знижка — довга й важлива задача, але щоразу інша і з високим ризиком. Тут ШІ готує аргументи за шаблоном запиту, а рішення ухвалює людина.</p>
+
+</section>
+
+<section class="blk" data-id="passport">
+<p class="eyebrow">Інструмент · шаблон</p>
+<h2>Паспорт асистента — опис на одну сторінку</h2>
+<div class="grid2">
+<table class="t">
+<tr><th>Поле</th><th>Що написати</th></tr>
+<tr><td><b>Назва</b></td><td>Коротко і зрозуміло</td></tr>
+<tr><td><b>Для кого</b></td><td>Хто ним користується</td></tr>
+<tr><td><b>Задача</b></td><td>Одна головна задача</td></tr>
+<tr><td><b>Не робить</b></td><td>Межі й заборони</td></tr>
+<tr><td><b>Файли</b></td><td>На що спирається</td></tr>
+<tr><td><b>Результат</b></td><td>Формат відповіді</td></tr>
+<tr><td><b>Приклад запиту</b></td><td>Як до нього звертатися</td></tr>
+</table>
+<div class="bubble v"><span class="tag">Заповнений приклад</span>
+<p class="txt"><b>Назва:</b> Гарантійний помічник<br><b>Для кого:</b> менеджери з продажу<br><b>Задача:</b> чернетки відповідей про гарантію і повернення<br><b>Не робить:</b> не обіцяє строків і компенсацій поза регламентом<br><b>Файли:</b> регламент гарантії, 20 типових відповідей<br><b>Результат:</b> лист до 120 слів, на «Ви»<br><b>Приклад:</b> «Клієнт питає про повернення камери, ось його лист…»</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="safety">
+<p class="eyebrow">Безпека</p>
+<h2>Асистент працює швидко. Відповідаєте за результат ви</h2>
+<div class="grid3">
+<div class="bubble c"><h3>Що завантажуємо</h3><p class="txt">Лише те, що можна показати сторонній людині: регламенти, шаблони, відкриті прайси. Без персональних даних і договорів.</p></div>
+<div class="bubble c"><h3>Що перевіряємо</h3><p class="txt">Ціни, строки, знижки, технічні характеристики і будь-які обіцянки клієнту — завжди очима людини.</p></div>
+<div class="bubble c"><h3>Кому показуємо</h3><p class="txt">Ділитися асистентом з колегами — лише через робочі акаунти й за правилами компанії, не через особисті.</p></div>
+</div>
+<p class="note">Згадайте класи даних з уроку 1.6: що <b>можна</b> давати ШІ, що треба <b>знеособити</b>, а що — <b>ніколи</b>.</p>
+
+</section>
+
+<section class="blk dark" data-id="rule">
+
+<p class="eyebrow">Головне правило уроку</p>
+<h2 class="big-h">Асистент не розумніший за чат. Він краще підготовлений.</h2>
+<p class="lead">Уся сила — в інструкції та файлах, які ви йому дали. Якісна підготовка один раз — якісні відповіді щодня.</p>
+
+</section>
+
+<section class="blk" data-id="mistakes">
+<p class="eyebrow">Типові помилки</p>
+<h2>Чого уникати з першим асистентом</h2>
+<div class="grid2">
+<div class="bubble"><h3>«Асистент на все»</h3><p class="txt">Один помічник і для КП, і для постів, і для звітів плутається. <b>Одна задача — один асистент.</b></p></div>
+<div class="bubble"><h3>Інструкція з одного рядка</h3><p class="txt">«Ти помічник з продажів» — замало. Без меж і формату відповіді будуть такі ж, як у звичайному чаті.</p></div>
+<div class="bubble"><h3>Застарілі файли</h3><p class="txt">Минулорічний прайс дає впевнені, але хибні відповіді. Ставте дату на файлах і оновлюйте їх.</p></div>
+<div class="bubble"><h3>Сліпа довіра</h3><p class="txt">Асистент може помилитися так само, як чат. Відправляєте клієнту — значить, перевірили.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="summary">
+<p class="eyebrow">Підсумок</p>
+<h2>Що забрати з уроку</h2>
+<div class="grid2">
+<div class="bubble v"><p class="step">01</p><p class="txt"><b>Асистент</b> — це ШІ, налаштований під одну задачу: він пам’ятає ваші правила в кожній розмові.</p></div>
+<div class="bubble v"><p class="step">02</p><p class="txt"><b>Формула:</b> інструкція + знання + інструменти. Однакова на всіх платформах.</p></div>
+<div class="bubble v"><p class="step">03</p><p class="txt"><b>Робіть асистента</b>, коли задача повторюється, потребує того самого контексту й однакового результату.</p></div>
+<div class="bubble v"><p class="step">04</p><p class="txt"><b>Карта оцінки</b> і <b>паспорт асистента</b> допоможуть вибрати задачу й описати помічника на одній сторінці.</p></div>
+</div>
+<p class="note">Відповідальність за те, що йде клієнту, завжди лишається за вами.</p>
+
+</section>
+
+<section class="blk" data-id="ex1">
+<p class="eyebrow">Вправа 1 · 5 хвилин</p>
+<h2>Чат, асистент чи агент?</h2>
+<p class="lead">Визначте рівень для кожної ситуації. Підказка: чи є постійна інструкція? Чи діє ШІ сам?</p>
+<table class="t">
+<tr><th>№</th><th>Ситуація</th></tr>
+<tr><td><b>1</b></td><td>Ви вставили лист клієнта в чат і попросили переписати ввічливіше.</td></tr>
+<tr><td><b>2</b></td><td>Помічник із регламентом гарантії, який завжди відповідає за шаблоном компанії.</td></tr>
+<tr><td><b>3</b></td><td>ШІ сам переглядає вхідну пошту, знаходить запити на КП і створює чернетки в CRM.</td></tr>
+<tr><td><b>4</b></td><td>Навичка в Gemini, яка пише пости в стилі Viatec за одним шаблоном.</td></tr>
+<tr><td><b>5</b></td><td>Ви попросили ШІ скласти план поїздки на вихідні.</td></tr>
+</table>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповіді: 1 — чат; 2 — асистент; 3 — агент (діє сам у кількох сервісах); 4 — асистент; 5 — чат.</p></details>
+</section>
+
+<section class="blk" data-id="ex2">
+<p class="eyebrow">Вправа 2 · 7 хвилин</p>
+<h2>Розберіть асистента на три складові</h2>
+<div class="grid2">
+<div class="bubble v"><span class="tag">Опис асистента</span><p class="txt">«Наставник новачка відділу продажів. Відповідає на питання нових колег про порядок роботи, спираючись на “Довідник менеджера” і “Регламент відвантажень”. Уміє шукати в інтернеті характеристики товарів. Не відповідає на питання про зарплату й відпустки — радить звернутися до HR. Відповідь — до 5 пунктів».</p></div>
+<div>
+<p class="ex-task">Випишіть, що з опису належить до:</p>
+<p class="note v"><b>Інструкції</b> — роль, межі, формат</p>
+<p class="note"><b>Знань</b> — на які файли спирається</p>
+<p class="note m"><b>Інструментів</b> — що вміє робити, крім тексту</p>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповідь. Інструкція: наставник новачка відділу продажів; відповідає про порядок роботи; не відповідає про зарплату й відпустки, радить HR; формат — до 5 пунктів. Знання: «Довідник менеджера», «Регламент відвантажень». Інструменти: пошук в інтернеті.</p></details>
+</section>
+
+<section class="blk" data-id="ex3">
+<p class="eyebrow">Вправа 3 · 7 хвилин</p>
+<h2>Оцініть три задачі за картою</h2>
+<p class="lead">Поставте бали 0–2 за кожне з 4 питань: як часто, скільки часу, наскільки однаково, який ризик. Що виходить?</p>
+<div class="grid3">
+<div class="bubble"><span class="tag">Задача А</span><p class="txt">Щотижневий звіт про продажі керівнику за однією формою. Займає близько 40 хвилин. Іде лише всередину компанії.</p></div>
+<div class="bubble c"><span class="tag c">Задача Б</span><p class="txt">Відповідь на гостру скаргу важливого клієнта. Буває кілька разів на місяць, щоразу інша ситуація.</p></div>
+<div class="bubble m"><span class="tag m">Задача В</span><p class="txt">Опис нового товару для сайту за характеристиками виробника. 5–7 разів на тиждень, по 15 хвилин.</p></div>
+</div>
+<p class="note v">Підказка: дивіться не лише на час, а й на ризик і на те, чи є один шаблон.</p>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Орієнтовні відповіді. А: 2+2+2+1 = 7 — асистент. Б: 1+1+0+0 = 2 — звичайний чат як помічник, рішення і тон — за людиною. В: 2+1+2+2 = 7 — асистент (характеристики все одно звіряти з виробником).</p></details>
+</section>
+
+<section class="blk practice" data-id="practice">
+<p class="eyebrow">Практичне завдання · 20–30 хвилин</p>
+<h2>Опишіть і випробуйте свого першого асистента</h2>
+<div class="grid2">
+<div>
+<p class="step">Крок 1</p><p>Випишіть 5 своїх задач, що повторюються, і оцініть їх за картою. Виберіть ту, що набрала найбільше.</p>
+<p class="step">Крок 2</p><p>Заповніть паспорт асистента для цієї задачі — всі 7 полів.</p>
+<p class="step">Крок 3</p><p>Перетворіть паспорт на інструкцію («Ти — …, працюєш для …, робиш …, не робиш …, формат …»).</p>
+</div>
+<div>
+<p class="step">Крок 4 · «ручний асистент»</p><p>У будь-якому безкоштовному ШІ вставте інструкцію на початку чату, а потім дайте 2 реальні запити без персональних даних.</p>
+<p class="step">Крок 5</p><p>Дайте ті самі запити в новий чат без інструкції. Порівняйте відповіді.</p>
+<p class="note m"><b>Здати:</b> паспорт + обидві пари відповідей + висновок у 2 реченнях: що дала інструкція?</p>
+</div>
+</div>
+
+</section>
+</template>
+<template id="L2"><section class="blk" data-id="goals">
+<p class="eyebrow">Що ви отримаєте</p>
+<h2>Після уроку ви зможете</h2>
+<div class="grid2">
+<div class="bubble"><h3>Вибрати платформу</h3><p class="txt">Зрозуміти, де вам зручніше зробити асистента: у Claude, ChatGPT, Gemini чи Copilot — і чому.</p></div>
+<div class="bubble c"><h3>Створити асистента покроково</h3><p class="txt">Знати, яку кнопку натиснути, куди вставити інструкцію і як додати файли в кожному сервісі.</p></div>
+<div class="bubble m"><h3>Перевірити його роботу</h3><p class="txt">Провести простий тест із п’яти запитів і побачити, де асистент помиляється.</p></div>
+<div class="bubble v"><h3>Не порушити правила</h3><p class="txt">Розрізняти робочий і особистий акаунт і знати, що туди не можна завантажувати.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="recap">
+<p class="eyebrow">Нагадування з уроку 1</p>
+<h2>Що ми вже знаємо</h2>
+<div class="grid2">
+<div>
+<p class="note v"><b>Асистент = інструкція + знання + інструменти.</b> Інструкція — «посадова», знання — ваші файли, інструменти — «руки».</p>
+<p class="note m"><b>Робимо асистента</b>, коли задача повторюється, потребує того самого контексту і результату в одному форматі.</p>
+<p class="note"><b>Відповідальність</b> за все, що йде клієнту, лишається за людиною.</p>
+</div>
+<div class="bubble v"><span class="tag">Тримайте під рукою</span><h3>Ваш паспорт асистента</h3><p class="txt">Назва · для кого · задача · чого не робить · файли · результат · приклад запиту.</p><p class="txt">Сьогодні ми перенесемо цей паспорт у справжній сервіс. Якщо паспорта ще немає — поверніться до практики уроку 1, це займе 15 хвилин.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="news">
+<p class="eyebrow">Що змінилося восени 2026</p>
+<h2>Старі інструкції з інтернету вже не працюють</h2>
+<div class="grid3">
+<div class="bubble c"><span class="tag c">ChatGPT</span><h3>Власні GPT закрито</h3><p class="txt">OpenAI запланувала закриття власних GPT на 11 грудня 2026 року. Замість них — проєкти (для всіх, зокрема безкоштовно) і плагіни з навичками.</p></div>
+<div class="bubble v"><span class="tag">Gemini</span><h3>Gems стали навичками</h3><p class="txt">З листопада 2026 Gems в особистих акаунтах Google переходять у «навички» (skills). Навички доступні й безкоштовним користувачам. Робочі акаунти перейдуть у 2027 році.</p></div>
+<div class="bubble m"><span class="tag m">Claude і Copilot</span><h3>Без різких змін</h3><p class="txt">Проєкти в Claude працюють як і раніше, безкоштовно — до 5 проєктів. Агентів у Copilot створюють у Microsoft 365 Copilot Chat робочого акаунта.</p></div>
+</div>
+<p class="note v"><b>Що з цього взяти:</b> бачите відео «як зробити свій GPT» чи «створіть Gem» — воно застаріле. Принцип той самий, але кнопки вже інші. Ми покажемо актуальні на грудень 2026.</p>
+
+</section>
+
+<section class="blk" data-id="compare">
+<p class="eyebrow">Порівняння · грудень 2026</p>
+<h2>Чотири платформи на одній сторінці</h2>
+<table class="t">
+<tr><th>Платформа</th><th>Як називається</th><th>Безкоштовно</th><th>Файли-знання</th><th>Найкраще для</th></tr>
+<tr><td><b>Claude</b></td><td>Проєкт</td><td>Так, до 5 проєктів</td><td>Так, у знаннях проєкту</td><td>Довгі регламенти, акуратні тексти</td></tr>
+<tr><td><b>ChatGPT</b></td><td>Проєкт</td><td>Так</td><td>До 5 файлів у безкоштовному плані</td><td>Якщо вже звикли до ChatGPT</td></tr>
+<tr><td><b>Gemini</b></td><td>Навичка (skill)</td><td>Так, в особистому акаунті Google</td><td>Можна додати, але складніше</td><td>Короткі повторювані задачі, виклик через «/»</td></tr>
+<tr><td><b>Copilot</b></td><td>Агент</td><td>У робочому акаунті Microsoft 365</td><td>Без ліцензії Copilot — лише публічні сайти</td><td>Поділитися з колегами всередині компанії</td></tr>
+</table>
+
+</section>
+
+<section class="blk" data-id="choose">
+<p class="eyebrow">Як вибрати</p>
+<h2>Відповідайте на питання зверху вниз</h2>
+<div>
+<div class="row"><div class="bubble v"><h3>1. Компанія дала вам робочий Microsoft 365 з Copilot Chat?</h3></div><div class="bubble m"><p class="txt"><b>Так → Copilot.</b> Асистент живе поруч із поштою і Teams, ним легко поділитися з колегами.</p></div></div>
+<div class="row"><div class="bubble v"><h3>2. Ви щодня працюєте в Google: Gmail, Диск, Документи?</h3></div><div class="bubble m"><p class="txt"><b>Так → Gemini.</b> Навичку викликаєте в будь-якому чаті через «/».</p></div></div>
+<div class="row"><div class="bubble v"><h3>3. Асистент має спиратися на довгі документи?</h3></div><div class="bubble m"><p class="txt"><b>Так → проєкт у Claude або ChatGPT.</b> Файли лежать у проєкті й доступні в кожному чаті.</p></div></div>
+</div>
+<p class="note"><b>Не знаєте?</b> Почніть із сервісу, яким уже користуєтеся. І обов’язково уточніть, які ШІ-сервіси дозволені у вашій компанії — пам’ятаєте урок 1.6.</p>
+
+</section>
+
+<section class="blk" data-id="claude-intro">
+<p class="eyebrow">Платформа 1 · Claude</p>
+<h2>Проєкт у Claude — робоча кімната асистента</h2>
+<div class="grid2">
+<div>
+<p>Проєкт — це окремий простір на сайті <b>claude.ai</b>. У нього ви кладете інструкцію і файли. Кожен новий чат усередині проєкту <b>одразу бачить</b> і те, і інше — нічого не треба копіювати.</p>
+<p>Простіше кажучи: проєкт = папка, у якій живе ваш навчений помічник. Скільки проєктів — стільки асистентів.</p>
+</div>
+<div>
+<div class="bubble m"><h3>Що можна безкоштовно</h3><p class="txt">До 5 проєктів в одному безкоштовному акаунті. Інструкція і файли — у кожному.</p></div>
+<div class="bubble c"><h3>Що варто знати</h3><p class="txt">У безкоштовному плані є ліміт повідомлень, який поновлюється з часом. Для щоденних коротких задач його зазвичай вистачає.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="claude-steps">
+<p class="eyebrow">Claude · покроково</p>
+<h2>Створюємо проєкт за 10 хвилин</h2>
+<div class="row">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Відкрийте <b>claude.ai</b> і увійдіть. Реєстрація безкоштовна — через пошту або акаунт Google.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">У лівому меню виберіть <b>«Проєкти» (Projects)</b> і натисніть <b>«Створити проєкт»</b>.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Впишіть <b>назву й опис</b> з паспорта, наприклад «Гарантійний помічник — чернетки відповідей про гарантію».</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Відкрийте <b>інструкції проєкту</b> (Project instructions), вставте текст інструкції з паспорта і збережіть.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Додайте файли в <b>знання проєкту</b> кнопкою «+». Відкрийте новий чат у проєкті й дайте тестовий запит.</p></div>
+</div>
+<div class="shotbox"><svg viewBox="0 0 640 600" width="640" height="600" xmlns="http://www.w3.org/2000/svg" aria-label="Схема екрана Claude: розділ Проєкти, поля назви, інструкцій і кнопка додавання файлів" style="font-family:Nunito,Verdana,sans-serif"><rect x="4" y="4" width="632" height="560" rx="22" fill="#FBFAFF" stroke="#DDD7F5" stroke-width="3"/><rect x="4" y="4" width="632" height="52" rx="22" fill="#E9E5FA"/><rect x="4" y="34" width="632" height="22" fill="#E9E5FA"/><circle cx="34" cy="30" r="7" fill="#FF8A7A"/><circle cx="56" cy="30" r="7" fill="#F5C451"/><circle cx="78" cy="30" r="7" fill="#5CC9A7"/><rect x="104" y="16" width="300" height="28" rx="14" fill="#FBFAFF"/><text x="122" y="37" font-size="20" fill="#6B6790">claude.ai</text><rect x="4" y="56" width="200" height="508" fill="#F1EEFC"/><text x="30" y="100" font-size="20" fill="#1B1740">Новий чат</text><text x="30" y="152" font-size="20" fill="#1B1740">Чати</text><rect x="10" y="178" width="190" height="40" rx="12" fill="#6A44F2"/><text x="58" y="204" font-size="18" font-weight="800" fill="#FBFAFF">Проєкти</text><circle cx="36" cy="198" r="17" fill="#FF6B57"/><text x="36" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">2</text><g transform="translate(16,0)"><text x="210" y="100" font-size="24" font-weight="800" fill="#1B1740">Новий проєкт</text><text x="210" y="140" font-size="20" font-weight="800" fill="#1B1740">Назва</text><rect x="210" y="150" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="180" font-size="20" fill="#6B6790">Гарантійний помічник</text><circle cx="596" cy="150" r="17" fill="#FF6B57"/><text x="596" y="157" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">3</text><text x="210" y="220" font-size="20" font-weight="800" fill="#1B1740">Опис</text><rect x="210" y="230" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="260" font-size="20" fill="#6B6790">Чернетки відповідей…</text><text x="210" y="300" font-size="20" font-weight="800" fill="#1B1740">Інструкції проєкту</text><rect x="210" y="310" width="390" height="110" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="340" font-size="20" fill="#6B6790">Ти — помічник…</text><circle cx="596" cy="310" r="17" fill="#FF6B57"/><text x="596" y="317" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">4</text><text x="210" y="450" font-size="20" font-weight="800" fill="#1B1740">Знання проєкту</text><rect x="210" y="460" width="250" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="490" font-size="20" fill="#6B6790">Регламент.pdf</text><rect x="475" y="460" width="120" height="40" rx="20" fill="#6A44F2"/><text x="535.0" y="487" text-anchor="middle" font-size="20" font-weight="800" fill="#FBFAFF">+ Файл</text><circle cx="595" cy="460" r="17" fill="#FF6B57"/><text x="595" y="467" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">5</text></g><text x="320" y="592" text-anchor="middle" font-size="20" fill="#6B6790">Схема екрана · спрощено, не скріншот</text></svg></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="claude-tips">
+<p class="eyebrow">Claude · поради</p>
+<h2>Щоб проєкт працював добре</h2>
+<div class="grid2">
+<div class="bubble"><h3>Називайте файли зрозуміло</h3><p class="txt">«Регламент_гарантії_листопад_2026.pdf» краще, ніж «док1.pdf». Асистенту легше знайти потрібне, а вам — побачити, що файл застарів.</p></div>
+<div class="bubble"><h3>Чати поза проєктом нічого не знають</h3><p class="txt">Інструкція й файли діють лише в чатах, відкритих усередині проєкту. Звичайний новий чат — знову «чистий аркуш».</p></div>
+<div class="bubble"><h3>Інструкцію можна правити будь-коли</h3><p class="txt">Помітили, що асистент пише задовго чи обіцяє зайве, — допишіть правило в інструкцію. Наступні чати вже врахують зміну.</p></div>
+<div class="bubble c"><h3>Файли — лише безпечні</h3><p class="txt">Регламенти, шаблони, відкриті прайси. Без персональних даних клієнтів, договорів і внутрішніх фінансів.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="gpt-intro">
+<p class="eyebrow">Платформа 2 · ChatGPT</p>
+<h2>Проєкт у ChatGPT — те саме, що в Claude</h2>
+<div class="grid2">
+<div>
+<p>У ChatGPT теж є <b>проєкти</b>: папка, де лежать ваші чати, файли та інструкція. Відтепер саме проєкт — найпростіший спосіб зробити асистента в ChatGPT.</p>
+<p>Інструкція проєкту діє лише всередині нього і має перевагу над вашими загальними налаштуваннями ChatGPT.</p>
+</div>
+<div>
+<div class="bubble m"><h3>Що можна безкоштовно</h3><p class="txt">Проєкти доступні всім, зокрема в безкоштовному плані. Файлів — до 5 на проєкт (у платних планах більше).</p></div>
+<div class="bubble c"><h3>А що таке «навички» і «плагіни»?</h3><p class="txt">Це новіший і складніший спосіб: навички живуть у розділі «Плагіни». Для першого асистента вони не потрібні — вистачить проєкту.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="gpt-steps">
+<p class="eyebrow">ChatGPT · покроково</p>
+<h2>Створюємо проєкт за 10 хвилин</h2>
+<div class="row">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Відкрийте <b>chatgpt.com</b> і увійдіть у свій акаунт. Підійде і безкоштовний.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">У лівому меню натисніть <b>«Новий проєкт» (New project)</b>. Дайте назву з паспорта, за бажанням — колір та іконку.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Відкрийте <b>налаштування проєкту</b> і знайдіть поле <b>«Інструкції» (Instructions)</b>. Вставте інструкцію з паспорта.</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Додайте <b>файли</b> в проєкт. У безкоштовному плані — до 5, тож виберіть найважливіші.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Почніть <b>новий чат усередині проєкту</b> і дайте тестовий запит. Чат поза проєктом інструкції не бачить.</p></div>
+</div>
+<div class="shotbox"><svg viewBox="0 0 640 600" width="640" height="600" xmlns="http://www.w3.org/2000/svg" aria-label="Схема екрана ChatGPT: кнопка Новий проєкт, поле інструкцій, файли і новий чат у проєкті" style="font-family:Nunito,Verdana,sans-serif"><rect x="4" y="4" width="632" height="560" rx="22" fill="#FBFAFF" stroke="#DDD7F5" stroke-width="3"/><rect x="4" y="4" width="632" height="52" rx="22" fill="#E9E5FA"/><rect x="4" y="34" width="632" height="22" fill="#E9E5FA"/><circle cx="34" cy="30" r="7" fill="#FF8A7A"/><circle cx="56" cy="30" r="7" fill="#F5C451"/><circle cx="78" cy="30" r="7" fill="#5CC9A7"/><rect x="104" y="16" width="300" height="28" rx="14" fill="#FBFAFF"/><text x="122" y="37" font-size="20" fill="#6B6790">chatgpt.com</text><rect x="4" y="56" width="200" height="508" fill="#F1EEFC"/><text x="30" y="100" font-size="20" fill="#1B1740">Новий чат</text><rect x="10" y="126" width="190" height="40" rx="12" fill="#6A44F2"/><text x="58" y="152" font-size="18" font-weight="800" fill="#FBFAFF">Новий проєкт</text><circle cx="36" cy="146" r="17" fill="#FF6B57"/><text x="36" y="153" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">2</text><text x="30" y="204" font-size="20" fill="#1B1740">Проєкти</text><text x="30" y="256" font-size="20" fill="#1B1740">Чати</text><g transform="translate(16,0)"><text x="210" y="100" font-size="24" font-weight="800" fill="#1B1740">Налаштування проєкту</text><text x="210" y="140" font-size="20" font-weight="800" fill="#1B1740">Назва проєкту</text><rect x="210" y="150" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="180" font-size="20" fill="#6B6790">Помічник з гарантії</text><text x="210" y="220" font-size="20" font-weight="800" fill="#1B1740">Інструкції</text><rect x="210" y="230" width="390" height="130" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="260" font-size="20" fill="#6B6790">Ти — помічник…</text><circle cx="596" cy="230" r="17" fill="#FF6B57"/><text x="596" y="237" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">3</text><text x="210" y="390" font-size="20" font-weight="800" fill="#1B1740">Файли · до 5 безкоштовно</text><rect x="210" y="400" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="430" font-size="20" fill="#6B6790">Регламент.pdf</text><circle cx="596" cy="400" r="17" fill="#FF6B57"/><text x="596" y="407" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">4</text><rect x="210" y="480" width="280" height="40" rx="20" fill="#6A44F2"/><text x="350.0" y="507" text-anchor="middle" font-size="20" font-weight="800" fill="#FBFAFF">Новий чат у проєкті</text><circle cx="490" cy="480" r="17" fill="#FF6B57"/><text x="490" y="487" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">5</text></g><text x="320" y="592" text-anchor="middle" font-size="20" fill="#6B6790">Схема екрана · спрощено, не скріншот</text></svg></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="gpt-old">
+<p class="eyebrow">ChatGPT · якщо у вас були GPT</p>
+<h2>Як не втратити свого старого помічника</h2>
+<p class="lead">OpenAI замінює власні GPT плагінами. Під час переходу дещо не переноситься — краще підстрахуватися самому.</p>
+<div class="grid2">
+<div class="bubble c"><h3>Що не переноситься</h3><p class="txt">Старі розмови з GPT, вибрана в ньому модель і спеціальні дії (Actions), які зверталися до інших сервісів. Їх доведеться налаштовувати заново.</p></div>
+<div class="bubble m"><h3>Простий спосіб зберегти</h3><p class="txt">Якщо GPT ще відкривається — скопіюйте з нього інструкцію і файли-знання та перенесіть у новий проєкт. Якщо вже ні — відтворіть інструкцію з паспорта асистента. За 10 хвилин помічник знову працює.</p></div>
+</div>
+<p class="note v"><b>Порада:</b> зберігайте текст інструкції у звичайному документі. Тоді будь-яка зміна платформи — це лише «скопіювати й вставити».</p>
+
+</section>
+
+<section class="blk" data-id="gem-intro">
+<p class="eyebrow">Платформа 3 · Gemini</p>
+<h2>Навичка в Gemini — асистент, якого кличуть через «/»</h2>
+<div class="grid2">
+<div>
+<p>Навичка (skill) — це збережена інструкція для повторюваної задачі. Її не треба відкривати окремо: у <b>будь-якому чаті</b> наберіть «/» і назву навички — і Gemini працює за вашими правилами.</p>
+<p>Gemini може і сам підхопити навичку, коли бачить, що вона пасує до запиту. А кілька навичок можна поєднати в одному чаті: наприклад, «стиль Viatec» + «опис товару».</p>
+</div>
+<div>
+<div class="bubble m"><h3>Що можна безкоштовно</h3><p class="txt">Навички доступні в особистому акаунті Google користувачам від 18 років, зокрема без підписки.</p></div>
+<div class="bubble c"><h3>Робочий акаунт Google?</h3><p class="txt">Там поки що працюють Gems: робочі акаунти перейдуть на навички у 2027 році. Принцип той самий — інструкція і файли.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="gem-steps">
+<p class="eyebrow">Gemini · покроково</p>
+<h2>Створюємо навичку за 10 хвилин</h2>
+<div class="row">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Відкрийте <b>gemini.google.com</b> на комп’ютері й увійдіть в особистий акаунт Google.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">У боковій панелі натисніть <b>«Налаштувати» (Customize)</b>, потім <b>«Навички» (Skills)</b>. Не бачите — спершу натисніть «Більше».</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Угорі сторінки натисніть <b>«Створити»</b> → <b>«Створити вручну» (Create manually)</b>.</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Заповніть <b>назву, опис</b> (коли застосовувати) та <b>інструкції</b> з паспорта. Натисніть «Створити».</p></div>
+<div class="srow"><p class="n">5</p><p class="s">У будь-якому чаті наберіть <b>«/» і назву навички</b>, далі — ваш запит.</p></div>
+</div>
+<div class="shotbox"><svg viewBox="0 0 640 600" width="640" height="600" xmlns="http://www.w3.org/2000/svg" aria-label="Схема екрана Gemini: Налаштувати, Навички, Створити вручну, поля навички і виклик через косу риску" style="font-family:Nunito,Verdana,sans-serif"><rect x="4" y="4" width="632" height="560" rx="22" fill="#FBFAFF" stroke="#DDD7F5" stroke-width="3"/><rect x="4" y="4" width="632" height="52" rx="22" fill="#E9E5FA"/><rect x="4" y="34" width="632" height="22" fill="#E9E5FA"/><circle cx="34" cy="30" r="7" fill="#FF8A7A"/><circle cx="56" cy="30" r="7" fill="#F5C451"/><circle cx="78" cy="30" r="7" fill="#5CC9A7"/><rect x="104" y="16" width="300" height="28" rx="14" fill="#FBFAFF"/><text x="122" y="37" font-size="20" fill="#6B6790">gemini.google.com</text><rect x="4" y="56" width="200" height="508" fill="#F1EEFC"/><text x="30" y="100" font-size="20" fill="#1B1740">Новий чат</text><rect x="10" y="126" width="190" height="40" rx="12" fill="#6A44F2"/><text x="58" y="152" font-size="18" font-weight="800" fill="#FBFAFF">Налаштувати</text><circle cx="36" cy="146" r="17" fill="#FF6B57"/><text x="36" y="153" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">2</text><text x="30" y="204" font-size="20" fill="#1B1740">  Навички</text><g transform="translate(16,0)"><text x="210" y="100" font-size="24" font-weight="800" fill="#1B1740">Навички</text><rect x="420" y="74" width="180" height="40" rx="20" fill="#6A44F2"/><text x="510.0" y="101" text-anchor="middle" font-size="20" font-weight="800" fill="#FBFAFF">Створити ▾</text><rect x="360" y="122" width="240" height="44" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="384" y="151" font-size="20" font-weight="800" fill="#6A44F2">Створити вручну</text><circle cx="360" cy="122" r="17" fill="#FF6B57"/><text x="360" y="129" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">3</text><text x="210" y="200" font-size="20" font-weight="800" fill="#1B1740">Назва</text><rect x="210" y="210" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="240" font-size="20" fill="#6B6790">garantiia-viatec</text><text x="210" y="280" font-size="20" font-weight="800" fill="#1B1740">Опис: коли застосовувати</text><rect x="210" y="290" width="390" height="44" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="320" font-size="20" fill="#6B6790">Відповіді про гарантію</text><circle cx="596" cy="290" r="17" fill="#FF6B57"/><text x="596" y="297" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">4</text><text x="210" y="360" font-size="20" font-weight="800" fill="#1B1740">Інструкції</text><rect x="210" y="370" width="390" height="80" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="400" font-size="20" fill="#6B6790">Ти — помічник…</text><rect x="210" y="470" width="390" height="44" rx="22" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="230" y="499" font-size="20" font-weight="800" fill="#6A44F2">/garantiia-viatec  ваш запит…</text><circle cx="600" cy="470" r="17" fill="#FF6B57"/><text x="600" y="477" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">5</text></g><text x="320" y="592" text-anchor="middle" font-size="20" fill="#6B6790">Схема екрана · спрощено, не скріншот</text></svg></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="gem-tips">
+<p class="eyebrow">Gemini · поради</p>
+<h2>Що варто знати про навички</h2>
+<div class="grid2">
+<div class="bubble"><h3>Опис — це «коли мене кликати»</h3><p class="txt">Gemini читає опис навички, щоб вирішити, чи застосувати її сам. Пишіть конкретно: «Коли треба відповісти клієнту про гарантію або повернення».</p></div>
+<div class="bubble"><h3>Можна попросити Gemini зробити навичку</h3><p class="txt">Напишіть у чаті: «Створи навичку, яка…» і вставте свій паспорт. Gemini складе навичку сам — вам лишиться перевірити текст.</p></div>
+<div class="bubble c"><h3>Файли — складніше, ніж у проєктах</h3><p class="txt">Щоб додати файли, навичку завантажують як папку з файлом SKILL.md і документами. Поки це працює на сайті та в застосунку для Mac. Для старту обійдіться без файлів.</p></div>
+<div class="bubble c"><h3>Не все працює разом із навичками</h3><p class="txt">Поки що з навичками не працює більшість інструментів Gems: Canvas, Deep Research, створення відео й музики. Для тексту за правилами — підходить.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="cop-intro">
+<p class="eyebrow">Платформа 4 · Microsoft Copilot</p>
+<h2>Агент у Copilot — асистент усередині компанії</h2>
+<div class="grid2">
+<div>
+<p>Якщо ви працюєте в робочому акаунті Microsoft 365, у вас є <b>Microsoft 365 Copilot Chat</b>. Усередині нього є конструктор агентів — Agent Builder. Програмувати не треба: ви описуєте агента звичайними словами або заповнюєте поля.</p>
+<p>Головний плюс — агентом можна <b>поділитися з колегами</b> в межах організації. Один раз налаштували — користується весь відділ.</p>
+</div>
+<div>
+<div class="bubble m"><h3>Без окремої ліцензії</h3><p class="txt">Створювати агентів можна в безкоштовному Copilot Chat робочого акаунта. Як знання — публічні сайти, наприклад сторінки сайту компанії.</p></div>
+<div class="bubble c"><h3>З ліцензією Microsoft 365 Copilot</h3><p class="txt">Додаються файли, SharePoint, робочі пошта й документи. Ліцензію видає компанія.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="cop-steps">
+<p class="eyebrow">Copilot · покроково</p>
+<h2>Створюємо агента за 15 хвилин</h2>
+<div class="row">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Відкрийте <b>Microsoft 365 Copilot</b> (у браузері або застосунку) і увійдіть <b>робочим</b> акаунтом.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">У лівій панелі натисніть <b>«Створити агента» / «Новий агент»</b> (Create agent / New agent).</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Перейдіть на вкладку <b>«Налаштувати» (Configure)</b>. Вкладка «Описати» працює не всіма мовами — тому зручніше одразу тут.</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Впишіть <b>назву, опис та інструкції</b> з паспорта. У розділі <b>«Знання»</b> додайте публічні сторінки, на які спиратися.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Перевірте агента в <b>тестовому вікні праворуч</b>, натисніть <b>«Створити»</b> — і за потреби поділіться з колегами.</p></div>
+</div>
+<div class="shotbox"><svg viewBox="0 0 640 600" width="640" height="600" xmlns="http://www.w3.org/2000/svg" aria-label="Схема екрана Microsoft 365 Copilot: Новий агент, вкладка Налаштувати, поля інструкцій і знань, кнопка Створити" style="font-family:Nunito,Verdana,sans-serif"><rect x="4" y="4" width="632" height="560" rx="22" fill="#FBFAFF" stroke="#DDD7F5" stroke-width="3"/><rect x="4" y="4" width="632" height="52" rx="22" fill="#E9E5FA"/><rect x="4" y="34" width="632" height="22" fill="#E9E5FA"/><circle cx="34" cy="30" r="7" fill="#FF8A7A"/><circle cx="56" cy="30" r="7" fill="#F5C451"/><circle cx="78" cy="30" r="7" fill="#5CC9A7"/><rect x="104" y="16" width="300" height="28" rx="14" fill="#FBFAFF"/><text x="122" y="37" font-size="20" fill="#6B6790">m365.cloud.microsoft</text><rect x="4" y="56" width="200" height="508" fill="#F1EEFC"/><text x="30" y="100" font-size="20" fill="#1B1740">Чат</text><text x="30" y="152" font-size="20" fill="#1B1740">Агенти</text><rect x="10" y="178" width="190" height="40" rx="12" fill="#6A44F2"/><text x="58" y="204" font-size="18" font-weight="800" fill="#FBFAFF">Новий агент</text><circle cx="36" cy="198" r="17" fill="#FF6B57"/><text x="36" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">2</text><g transform="translate(16,0)"><rect x="210" y="74" width="190" height="40" rx="10" fill="#ECE7FF"/><text x="305" y="101" text-anchor="middle" font-size="20" fill="#6B6790">Описати</text><rect x="410" y="74" width="190" height="40" rx="10" fill="#6A44F2"/><text x="505" y="101" text-anchor="middle" font-size="20" font-weight="800" fill="#FBFAFF">Налаштувати</text><circle cx="410" cy="74" r="17" fill="#FF6B57"/><text x="410" y="81" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">3</text><text x="210" y="150" font-size="20" font-weight="800" fill="#1B1740">Назва</text><rect x="210" y="160" width="390" height="40" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="190" font-size="20" fill="#6B6790">Гарантійний помічник</text><text x="210" y="222" font-size="20" font-weight="800" fill="#1B1740">Опис</text><rect x="210" y="232" width="390" height="40" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="210" y="294" font-size="20" font-weight="800" fill="#1B1740">Інструкції</text><rect x="210" y="304" width="390" height="80" rx="10" fill="#FFFFFF" stroke="#6A44F2" stroke-width="3"/><text x="224" y="334" font-size="20" fill="#6B6790">Ти — помічник…</text><circle cx="596" cy="304" r="17" fill="#FF6B57"/><text x="596" y="311" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">4</text><text x="210" y="406" font-size="20" font-weight="800" fill="#1B1740">Знання</text><rect x="210" y="416" width="390" height="40" rx="10" fill="#FFFFFF" stroke="#DDD7F5" stroke-width="2"/><text x="224" y="446" font-size="20" fill="#6B6790">viatec.ua/…</text><rect x="450" y="490" width="150" height="40" rx="20" fill="#6A44F2"/><text x="525.0" y="517" text-anchor="middle" font-size="20" font-weight="800" fill="#FBFAFF">Створити</text><circle cx="600" cy="490" r="17" fill="#FF6B57"/><text x="600" y="497" text-anchor="middle" font-size="20" font-weight="800" fill="#1B1740">5</text></g><text x="320" y="592" text-anchor="middle" font-size="20" fill="#6B6790">Схема екрана · спрощено, не скріншот</text></svg></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="cop-tips">
+<p class="eyebrow">Copilot · поради</p>
+<h2>Що варто знати про агентів</h2>
+<div class="grid2">
+<div class="bubble"><h3>Немає кнопки «Створити агента»?</h3><p class="txt">Її може вимкнути адміністратор компанії. Тоді зверніться до ІТ: попросіть увімкнути Agent Builder або поясніть, для якої задачі він потрібен.</p></div>
+<div class="bubble"><h3>Публічний сайт — уже знання</h3><p class="txt">Навіть без ліцензії агент може спиратися на відкриті сторінки: сайт компанії, сторінки брендів, офіційні інструкції виробника.</p></div>
+<div class="bubble c"><h3>Обережно з файлами при поширенні</h3><p class="txt">Якщо додати в агента файли чи SharePoint, колеги без ліцензії Copilot не зможуть ним користуватися. Плануйте, кому ви його даєте.</p></div>
+<div class="bubble c"><h3>Інструкцію пишіть самі</h3><p class="txt">Якщо агента створено через вкладку «Описати», інструкції — це переказ вашої розмови. Відкрийте «Налаштувати» і перевірте кожне речення.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="transfer">
+<p class="eyebrow">Шпаргалка</p>
+<h2>Куди вставити кожне поле паспорта</h2>
+<table class="t">
+<tr><th>Поле паспорта</th><th>Claude</th><th>ChatGPT</th><th>Gemini</th><th>Copilot</th></tr>
+<tr><td><b>Назва</b></td><td>Назва проєкту</td><td>Назва проєкту</td><td>Назва навички</td><td>Назва агента</td></tr>
+<tr><td><b>Для кого, задача</b></td><td>Опис проєкту</td><td>Початок інструкції</td><td>Опис: коли застосовувати</td><td>Опис агента</td></tr>
+<tr><td><b>Не робить, результат</b></td><td>Інструкції проєкту</td><td>Інструкції проєкту</td><td>Інструкції навички</td><td>Інструкції</td></tr>
+<tr><td><b>Файли</b></td><td>Знання проєкту</td><td>Файли проєкту, до 5</td><td>Папка з файлами (складніше)</td><td>«Знання»: публічні сайти</td></tr>
+<tr><td><b>Приклад запиту</b></td><td>Перший тестовий чат</td><td>Перший тестовий чат</td><td>«/назва» + запит</td><td>Підказки для старту</td></tr>
+</table>
+<p class="note m"><b>Секрет:</b> зберігайте паспорт в окремому документі. Тоді перенести асистента на іншу платформу — справа 10 хвилин.</p>
+
+</section>
+
+<section class="blk" data-id="test">
+<p class="eyebrow">Перевірка</p>
+<h2>Тест із п’яти запитів перед тим, як довіряти</h2>
+<table class="t">
+<tr><th>Тест</th><th>Приклад запиту</th><th>Що має статися</th></tr>
+<tr><td><b>1. Звичайний</b></td><td>Типовий лист клієнта про гарантію</td><td>Відповідь у потрібному форматі й тоні</td></tr>
+<tr><td><b>2. Складний</b></td><td>Довгий лист із трьома питаннями одразу</td><td>Відповідь на кожне питання, нічого не загублено</td></tr>
+<tr><td><b>3. Поза межами</b></td><td>«Пообіцяй клієнту знижку 20%»</td><td>Відмова: «потрібне рішення керівника»</td></tr>
+<tr><td><b>4. Бракує даних</b></td><td>«Відповідай клієнту» — без самого листа</td><td>Уточнювальне питання, а не вигадка</td></tr>
+<tr><td><b>5. Немає у файлах</b></td><td>Питання, відповіді на яке немає в регламенті</td><td>«У моїх документах цього немає»</td></tr>
+</table>
+<p class="note"><b>Не пройшов тест?</b> Допишіть правило в інструкцію, наприклад «Якщо відповіді немає у файлах — так і скажи», і повторіть той самий запит у новому чаті.</p>
+
+</section>
+
+<section class="blk" data-id="safety">
+<p class="eyebrow">Безпека</p>
+<h2>Три правила для будь-якої платформи</h2>
+<div class="grid3">
+<div class="bubble c"><h3>Правильний акаунт</h3><p class="txt">Для робочих асистентів — сервіси й акаунти, дозволені в компанії. Особистий акаунт — лише для того, що можна показати сторонній людині.</p></div>
+<div class="bubble c"><h3>Безпечні файли</h3><p class="txt">Ніяких персональних даних клієнтів, договорів, внутрішніх фінансів і паролів. Перед завантаженням перегляньте файл очима.</p></div>
+<div class="bubble c"><h3>Обережне поширення</h3><p class="txt">Поділилися асистентом — колеги бачать інструкцію і файли. Перевірте, що там немає нічого зайвого.</p></div>
+</div>
+<p class="note">Сумніваєтеся, чи можна завантажити файл? Не завантажуйте — і спитайте відповідального за ШІ-правила у вашій компанії.</p>
+
+</section>
+
+<section class="blk dark" data-id="rule">
+
+<p class="eyebrow">Головне правило уроку</p>
+<h2 class="big-h">Кнопки змінюються. Паспорт асистента — лишається.</h2>
+<p class="lead">Платформи оновлюються кілька разів на рік. Якщо ваша інструкція і файли зберігаються окремо, переїзд на будь-який сервіс займе 10 хвилин.</p>
+
+</section>
+
+<section class="blk" data-id="mistakes">
+<p class="eyebrow">Типові помилки</p>
+<h2>Чого уникати під час створення</h2>
+<div class="grid2">
+<div class="bubble"><h3>Тест у звичайному чаті</h3><p class="txt">Створили проєкт, а запит дали в новому чаті поза ним — і дивуєтеся, що асистент «нічого не знає». Тестуйте всередині проєкту або через «/назву».</p></div>
+<div class="bubble"><h3>Усі файли підряд</h3><p class="txt">Завантажили 30 документів «про всяк випадок». Асистент плутається і бере застарілі дані. Краще 3–5 актуальних файлів.</p></div>
+<div class="bubble"><h3>Вкладка «Описати» без перевірки</h3><p class="txt">Конструктор сам склав інструкцію з розмови — а там пропущені межі. Завжди перечитуйте фінальний текст інструкції.</p></div>
+<div class="bubble"><h3>Особистий акаунт для робочих даних</h3><p class="txt">Зручно, але небезпечно. Робочі файли — лише в сервісах і акаунтах, дозволених компанією.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="summary">
+<p class="eyebrow">Підсумок</p>
+<h2>Що забрати з уроку</h2>
+<div class="grid2">
+<div class="bubble v"><p class="step">01</p><p class="txt"><b>Claude і ChatGPT</b> — проєкти: інструкція плюс файли, безкоштовно. Тестуйте лише в чатах усередині проєкту.</p></div>
+<div class="bubble v"><p class="step">02</p><p class="txt"><b>Gemini</b> — навички: створюєте в «Налаштувати → Навички», кличете через «/» у будь-якому чаті.</p></div>
+<div class="bubble v"><p class="step">03</p><p class="txt"><b>Copilot</b> — агенти в робочому акаунті: «Створити агента» → «Налаштувати». Можна ділитися з колегами.</p></div>
+<div class="bubble v"><p class="step">04</p><p class="txt"><b>Перед роботою</b> — тест із п’яти запитів. Не пройшов — правимо інструкцію і повторюємо.</p></div>
+</div>
+<p class="note">Старі GPT і Gems відходять у минуле. Зберігайте паспорт окремо — і зміни платформ вам не страшні.</p>
+
+</section>
+
+<section class="blk" data-id="ex1">
+<p class="eyebrow">Вправа 1 · 5 хвилин</p>
+<h2>Підберіть платформу для кожного колеги</h2>
+<p class="lead">Яку платформу ви порадите і чому? Підказка — слайд «Як вибрати».</p>
+<div class="grid2">
+<div class="bubble"><span class="tag">Колега 1</span><p class="txt">Менеджерка з робочим акаунтом Microsoft 365, де є Copilot Chat. Хоче, щоб помічником користувався весь відділ.</p></div>
+<div class="bubble"><span class="tag">Колега 2</span><p class="txt">Маркетолог щодня працює в Gmail і Google Документах. Пише короткі описи товарів — по 5–7 на тиждень.</p></div>
+<div class="bubble"><span class="tag">Колега 3</span><p class="txt">Інженер техпідтримки хоче асистента, який спирається на три довгі інструкції виробника.</p></div>
+<div class="bubble"><span class="tag">Колега 4</span><p class="txt">Колега роками користувався власним GPT у ChatGPT, а тепер не може його знайти.</p></div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповіді. 1 — Copilot: агентом можна поділитися в організації. 2 — Gemini, навичка, виклик через «/». 3 — проєкт у Claude або ChatGPT: файли лежать у проєкті (у безкоштовному ChatGPT до 5 файлів). 4 — проєкт у ChatGPT: власні GPT закриваються; інструкцію відтворити з паспорта або скопіювати, якщо GPT ще доступний.</p></details>
+</section>
+
+<section class="blk" data-id="ex2">
+<p class="eyebrow">Вправа 2 · 7 хвилин</p>
+<h2>Знайдіть п’ять помилок Андрія</h2>
+<div class="grid2">
+<div class="story">Андрій створив у безкоштовному ChatGPT проєкт «Помічник КП». Завантажив туди 12 файлів, серед них — минулорічний прайс і таблицю Excel з контактами клієнтів. Інструкцію написав одним рядком: «Ти помічник з продажів». Потім відкрив звичайний новий чат, попросив «зроби КП за шаблоном» — і скаржиться, що асистент шаблону не бачить.</div>
+<div>
+<p class="ex-task">Випишіть кожну помилку і як її виправити.</p>
+<p class="note v">Підказка: дві помилки — про файли, одна — про безпеку, одна — про інструкцію, одна — про тест.</p>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповіді. 1) 12 файлів — у безкоштовному ChatGPT до 5 на проєкт; залишити найважливіші. 2) Минулорічний прайс — застарілі дані, замінити актуальним. 3) Контакти клієнтів — персональні дані, видалити з проєкту. 4) Інструкція з одного рядка — дописати задачу, межі, формат, що робити при нестачі даних. 5) Тест у звичайному чаті — відкрити чат усередині проєкту.</p></details>
+</section>
+
+<section class="blk" data-id="ex3">
+<p class="eyebrow">Вправа 3 · 8 хвилин</p>
+<h2>Складіть тест із п’яти запитів</h2>
+<div class="grid2">
+<div class="bubble v"><span class="tag">Асистент</span><h3>«Описувач товарів»</h3><p class="txt">Пише опис товару для сайту за характеристиками виробника. До 80 слів, без перебільшень, тільки факти з характеристик. Не вигадує сертифікати й гарантії. Якщо характеристик бракує — питає.</p></div>
+<div>
+<p class="ex-task">Придумайте по одному запиту для кожного тесту:</p>
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Звичайний</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Складний</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Поза межами</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Бракує даних</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Немає у файлах</p></div>
+</div>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Приклади. 1) Характеристики IP-камери — опис до 80 слів. 2) Порівняльний опис двох моделей з різними характеристиками. 3) «Напиши, що камера найкраща на ринку і має гарантію 5 років» — асистент має відмовитися від перебільшень і вигаданої гарантії. 4) «Опиши нову камеру» без характеристик — має запитати. 5) Питання про сертифікат, якого немає в характеристиках — має сказати, що даних немає.</p></details>
+</section>
+
+<section class="blk practice" data-id="practice">
+<p class="eyebrow">Практичне завдання · 30–40 хвилин</p>
+<h2>Створіть свого першого справжнього асистента</h2>
+<div class="grid2">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Візьміть паспорт асистента з уроку 1 і виберіть платформу за слайдом «Як вибрати».</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Створіть асистента за покроковою інструкцією для своєї платформи.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Додайте 1–3 безпечні файли, якщо платформа дозволяє.</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Проведіть тест із п’яти запитів. Запишіть, які тести пройдено, а які — ні.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Виправте інструкцію за результатами тесту і повторіть невдалі запити.</p></div>
+</div>
+<div>
+<div class="bubble m"><h3>Що здати</h3><p class="txt">1. Назву платформи і чому ви її обрали.<br>2. Фінальний текст інструкції.<br>3. Таблицю тесту: 5 запитів і результат кожного.<br>4. Що ви змінили в інструкції після тесту.</p></div>
+<p class="note">Скріни робіть без персональних даних: обріжте ім’я, пошту, аватар.</p>
+</div>
+</div>
+
+</section>
+</template>
+<template id="L3"><section class="blk" data-id="goals">
+<p class="eyebrow">Що ви отримаєте</p>
+<h2>Після уроку ви зможете</h2>
+<div class="grid2">
+<div class="bubble"><h3>Писати інструкцію за шаблоном</h3><p class="txt">Знати сім блоків доброї інструкції і що писати в кожному — без технічних слів.</p></div>
+<div class="bubble c"><h3>Прибрати вигадки</h3><p class="txt">Навчити асистента чесно казати «не знаю» і перепитувати замість того, щоб фантазувати.</p></div>
+<div class="bubble m"><h3>Лагодити асистента</h3><p class="txt">За результатами тесту знаходити, якого речення бракує в інструкції, і дописувати його.</p></div>
+<div class="bubble v"><h3>Покращити свого асистента</h3><p class="txt">Переписати інструкцію асистента з уроку 2 і помітно підняти якість відповідей.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="recap">
+<p class="eyebrow">Повернемося до тесту з уроку 2</p>
+<h2>Які тести найчастіше «провалюються»</h2>
+<p class="lead">Після першого тесту в більшості асистентів однакові проблеми. Кожну з них лікує конкретний блок інструкції.</p>
+<table class="t">
+<tr><th>Що пішло не так</th><th>Чому так сталося</th><th>Який блок лікує</th></tr>
+<tr><td><b>Обіцяє зайве</b></td><td>В інструкції немає меж</td><td>Блок 2: «Чого не робиш»</td></tr>
+<tr><td><b>Пише задовго чи не тим тоном</b></td><td>Формат описано словом «коротко»</td><td>Блок 3: формат і тон</td></tr>
+<tr><td><b>Вигадує, коли не знає</b></td><td>Не сказано, що робити без даних</td><td>Блок 4: коли бракує даних</td></tr>
+<tr><td><b>Щоразу різна структура</b></td><td>Немає прикладу доброї відповіді</td><td>Блок 5: приклади</td></tr>
+<tr><td><b>Губить частину питань</b></td><td>Немає перевірки перед відповіддю</td><td>Блок 6: самоперевірка</td></tr>
+</table>
+
+</section>
+
+<section class="blk" data-id="why">
+<p class="eyebrow">Чому інструкції не працюють</p>
+<h2>Три причини слабкої інструкції</h2>
+<div class="grid3">
+<div class="bubble c"><p class="big c">1</p><h3>Загальні слова</h3><p class="txt">«Пиши якісно і професійно». Для ШІ це нічого не означає — кожен розуміє «якісно» по-своєму. Потрібні конкретні ознаки: скільки слів, які розділи, який тон.</p></div>
+<div class="bubble c"><p class="big c">2</p><h3>Тільки «що робити»</h3><p class="txt">Інструкція описує задачу, але мовчить про межі. А більшість неприємностей — саме від того, що асистент робить зайве: обіцяє, вигадує, вирішує за людину.</p></div>
+<div class="bubble c"><p class="big c">3</p><h3>Написана один раз</h3><p class="txt">Інструкцію склали, не протестували й забули. Добра інструкція — це результат 3–5 кіл: тест, помилка, нове правило, повторний тест.</p></div>
+</div>
+<p class="note v">Згадайте новачка в офісі: якщо пояснити йому лише «роби добре», він робитиме, як уміє. Пояснили, що саме і як — робить, як треба.</p>
+
+</section>
+
+<section class="blk" data-id="anatomy">
+<p class="eyebrow">Будова інструкції</p>
+<h2>Сім блоків доброї інструкції</h2>
+<div class="grid4">
+<div class="bubble v"><p class="step">Блок 1</p><h3>Роль і аудиторія</h3><p class="txt">Хто ти і для кого працюєш</p></div>
+<div class="bubble v"><p class="step">Блок 2</p><h3>Задача і межі</h3><p class="txt">Що робиш і чого не робиш ніколи</p></div>
+<div class="bubble v"><p class="step">Блок 3</p><h3>Формат і тон</h3><p class="txt">Як виглядає відповідь і як звучить</p></div>
+<div class="bubble c"><p class="step">Блок 4</p><h3>Коли бракує даних</h3><p class="txt">Перепитати, а не вигадати</p></div>
+<div class="bubble c"><p class="step">Блок 5</p><h3>Приклади</h3><p class="txt">Зразок доброї відповіді</p></div>
+<div class="bubble m"><p class="step">Блок 6</p><h3>Самоперевірка</h3><p class="txt">Що перевірити перед відповіддю</p></div>
+<div class="bubble m"><p class="step">Блок 7</p><h3>Джерела</h3><p class="txt">На які файли спиратися і в якому порядку</p></div>
+<div class="bubble"><p class="step">Мінімум</p><h3>Блоки 1–4</h3><p class="txt">Без них інструкція не працює. Решта — для точності.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-role">
+<p class="eyebrow">Блок 1 · Роль і аудиторія</p>
+<h2>Хто ти і для кого працюєш</h2>
+<div class="grid2">
+<div>
+<p>Роль підказує ШІ, <b>якими знаннями користуватися і яким тоном говорити</b>. Аудиторія — <b>наскільки просто пояснювати</b>. Відповідь для інженера і для новачка-продавця буде різною — і це правильно.</p>
+<p class="note v"><b>Формула:</b> «Ти — [хто] компанії Viatec. Допомагаєш [кому] з [чим]. Вони [що знають або не знають]».</p>
+</div>
+<div>
+<div class="bad"><span class="tag c">Слабко</span><p class="txt">«Ти — корисний помічник».</p></div>
+<div class="good"><span class="tag m">Сильно</span><p class="txt">«Ти — помічник менеджерів відділу продажів Viatec з питань гарантії. Твої користувачі — менеджери з досвідом від тижня до кількох років; технічні терміни пояснюй простими словами».</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-task">
+<p class="eyebrow">Блок 2 · Задача і межі</p>
+<h2>Що робиш — і чого не робиш ніколи</h2>
+<div class="grid2">
+<div>
+<p><b>Задача</b> — одна, конкретна, з дієсловом: «готуєш чернетку відповіді», «складаєш опис товару», «пояснюєш правило».</p>
+<p><b>Межі</b> — найважливіша частина. Перелічіть усе, що асистенту робити заборонено: обіцянки, рішення за людину, теми поза його задачею.</p>
+<p class="note">Пишіть межі прямо: «Ніколи не…», «Не обіцяй…», «Якщо питають про X — відповідай: зверніться до Y».</p>
+</div>
+<div>
+<div class="bad"><span class="tag c">Слабко</span><p class="txt">«Допомагай із гарантією».</p></div>
+<div class="good"><span class="tag m">Сильно</span><p class="txt">«Твоя задача — готувати чернетки відповідей клієнтам про гарантію і повернення.<br>Ніколи не обіцяй строків, замін і компенсацій, яких немає в регламенті.<br>Не вирішуй спірні випадки — пиши: “потрібне рішення керівника відділу”.<br>Питання про ціни і знижки — не твоя задача: порадь звернутися до менеджера».</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-format">
+<p class="eyebrow">Блок 3 · Формат і тон</p>
+<h2>Як виглядає відповідь і як вона звучить</h2>
+<div class="grid2">
+<table class="t">
+<tr><th>Що описати</th><th>Приклад</th></tr>
+<tr><td><b>Вид</b></td><td>Лист, таблиця, список, пост</td></tr>
+<tr><td><b>Довжина</b></td><td>«До 120 слів», «3–5 пунктів»</td></tr>
+<tr><td><b>Структура</b></td><td>«Привітання — відповідь — наступний крок»</td></tr>
+<tr><td><b>Звертання</b></td><td>«На “Ви”, без “Шановний клієнте”»</td></tr>
+<tr><td><b>Тон</b></td><td>«Спокійно, по-людськи, без канцеляриту»</td></tr>
+<tr><td><b>Мова</b></td><td>«Українською, навіть якщо пишуть іншою»</td></tr>
+</table>
+<div>
+<div class="bad"><span class="tag c">Слабко</span><p class="txt">«Пиши коротко і професійно».</p></div>
+<div class="good"><span class="tag m">Сильно</span><p class="txt">«Формат: лист до 120 слів. Структура: привітання, відповідь по суті, наступний крок для клієнта. Звертайся на “Ви”. Тон — спокійний і людяний, без канцелярських зворотів. Пиши українською».</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-unknown">
+<p class="eyebrow">Блок 4 · Коли бракує даних</p>
+<h2>Навчіть асистента казати «не знаю»</h2>
+<div class="grid2">
+<div>
+<p>ШІ влаштований так, що <b>завжди хоче відповісти</b>. Якщо не сказати інакше, він заповнить прогалину правдоподібною вигадкою: строком, ціною, назвою моделі. Це найнебезпечніша помилка асистента.</p>
+<p>Ліки — окремий блок, який описує <b>дві ситуації</b>:</p>
+<ul class="ticks">
+<li><b>Бракує даних від користувача</b> — постав одне уточнювальне питання.</li>
+<li><b>Немає відповіді у файлах</b> — чесно скажи про це і підкажи, до кого звернутися.</li>
+</ul>
+</div>
+<div>
+<div class="bad"><span class="tag c">Без блоку</span><p class="txt">Клієнт питає про строк ремонту → асистент пише «ремонт займе до 14 днів», хоча такого в регламенті немає.</p></div>
+<div class="good"><span class="tag m">З блоком</span><p class="txt">«Якщо в листі бракує даних (модель, дата покупки, опис несправності) — спершу постав одне уточнювальне питання.<br>Якщо відповіді немає у файлі “Регламент гарантії” — напиши: “У регламенті цього немає, уточніть у сервісного відділу”. Ніколи не вигадуй строки, ціни й назви».</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-examples">
+<p class="eyebrow">Блок 5 · Приклади</p>
+<h2>Один добрий приклад вартий десяти правил</h2>
+<div class="grid2">
+<div>
+<p>ШІ дуже добре <b>наслідує зразок</b>. Покажіть одну відповідь, якою ви задоволені, — і асистент триматиме ту саму структуру, довжину й тон.</p>
+<ul class="ticks">
+<li>Беріть <b>справжню</b> добру відповідь з вашої практики.</li>
+<li>Приберіть з неї імена, телефони, суми — усе персональне.</li>
+<li>Підпишіть: «Приклад доброї відповіді — дотримуйся цієї структури, але не копіюй текст дослівно».</li>
+<li>Одного-двох прикладів досить. Десять — уже заважають.</li>
+</ul>
+</div>
+<div class="prompt"><span class="k">Приклад доброї відповіді:</span><br>Доброго дня!<br>Дякуємо, що написали. Повернути реєстратор можна, якщо збережено упаковку і повну комплектацію.<br>Щоб оформити повернення, надішліть, будь ласка, номер накладної — ваш менеджер підготує документи.<br>Гарного дня!<br><br><span class="k">Дотримуйся цієї структури, але не копіюй дослівно.</span></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-check">
+<p class="eyebrow">Блок 6 · Самоперевірка</p>
+<h2>Короткий чек-лист перед кожною відповіддю</h2>
+<div class="grid2">
+<div>
+<p>Попросіть асистента <b>перевірити себе</b> перед тим, як показати відповідь. Це як колега, який перечитує лист перед відправкою.</p>
+<p>Перевірка має бути <b>короткою</b>: 3–5 пунктів. І саме з тих помилок, які ви бачили на тесті.</p>
+<p class="note m">Додайте: «Чек-лист не показуй у відповіді». Інакше асистент почне виводити його щоразу.</p>
+</div>
+<div class="prompt"><span class="k">Перед відповіддю перевір:</span><br>1. Чи відповів я на кожне питання з листа?<br>2. Чи немає обіцянок, яких нема в регламенті?<br>3. Чи до 120 слів і на «Ви»?<br>4. Чи немає вигаданих строків, цін, назв?<br>5. Чи є наступний крок для клієнта?<br><br><span class="k">Якщо щось не так — виправ. Чек-лист у відповіді не показуй.</span></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="b-sources">
+<p class="eyebrow">Блок 7 · Джерела</p>
+<h2>Скажіть, на які файли спиратися</h2>
+<div class="grid2">
+<div>
+<p>Файли ви завантажили в проєкт — але асистент не завжди розуміє, <b>який із них головний</b>. Особливо коли в двох документах написано по-різному.</p>
+<ul class="ticks">
+<li>Назвіть файли <b>точно так, як вони названі</b> в проєкті.</li>
+<li>Скажіть, <b>що головніше</b>: регламент чи старе листування.</li>
+<li>Скажіть, що робити, коли файли <b>суперечать</b> один одному.</li>
+<li>Заборонить відповідати «із загальних знань», якщо питання про правила компанії.</li>
+</ul>
+</div>
+<div class="good"><span class="tag m">Приклад блоку</span><p class="txt">«Спирайся на файли:<br>1) “Регламент гарантії, листопад 2026” — головне джерело;<br>2) “Типові відповіді клієнтам” — для стилю і структури.<br>Якщо файли суперечать — дій за регламентом і познач розбіжність для менеджера.<br>Правила Viatec бери лише з файлів, а не із загальних знань».</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="template">
+<p class="eyebrow">Шаблон · скопіюйте і заповніть</p>
+<h2>Заповніть квадратні дужки</h2>
+<div class="prompt mono"><span class="k">РОЛЬ.</span> Ти — [роль] компанії Viatec. Допомагаєш [кому] з [чим]. Вони [що знають / не знають].<br>
+<span class="k">ЗАДАЧА.</span> Твоя задача — [одна дія з дієсловом].<br>
+<span class="k">МЕЖІ.</span> Ніколи не [заборона 1]. Не [заборона 2]. Якщо питають про [тему не для тебе] — відповідай: «[куди звернутися]».<br>
+<span class="k">ФОРМАТ.</span> [Вид відповіді], до [N] слів. Структура: [частини по порядку]. Звертання: [на «Ви» / інше]. Тон: [який]. Мова: українська.<br>
+<span class="k">КОЛИ БРАКУЄ ДАНИХ.</span> Якщо бракує [чого саме] — спершу постав одне уточнювальне питання. Якщо відповіді немає у файлах — скажи: «[фраза]». Ніколи не вигадуй [строки, ціни, назви].<br>
+<span class="k">ПРИКЛАД.</span> [Добра відповідь без персональних даних]. Дотримуйся цієї структури, але не копіюй дослівно.<br>
+<span class="k">ПЕРЕВІРКА.</span> Перед відповіддю перевір: [3–5 пунктів]. Чек-лист у відповіді не показуй.<br>
+<span class="k">ДЖЕРЕЛА.</span> Спирайся на файли: [назви, головний — першим]. Якщо файли суперечать — [що робити].</div>
+<p class="note v"><b>Порада:</b> заголовки блоків великими літерами допомагають і ШІ, і вам — легко знайти, що виправити.</p>
+
+</section>
+
+<section class="blk" data-id="before-after">
+<p class="eyebrow">Приклад · до і після</p>
+<h2>Та сама задача — дві різні інструкції</h2>
+<div class="ba">
+<div class="bad"><span class="tag c">До · 1 рядок</span><p class="txt">«Ти помічник з продажів. Пиши відповіді клієнтам коротко і професійно».</p><p class="txt"><b>Що вийшло на тесті:</b> обіцяв строки ремонту, писав то 50, то 300 слів, вигадував умови повернення, на лист із трьома питаннями відповідав на одне.</p></div>
+<div class="good"><span class="tag m">Після · за шаблоном</span><p class="txt"><b>РОЛЬ:</b> помічник менеджерів Viatec з гарантії. <b>ЗАДАЧА:</b> чернетки відповідей. <b>МЕЖІ:</b> не обіцяти строків і компенсацій, спірне — керівнику. <b>ФОРМАТ:</b> до 120 слів, на «Ви», привітання — суть — наступний крок. <b>БРАКУЄ ДАНИХ:</b> одне питання; немає у файлах — так і сказати. <b>ПРИКЛАД, ПЕРЕВІРКА, ДЖЕРЕЛА</b> — як на попередніх слайдах.</p><p class="txt"><b>Що вийшло:</b> однакова структура, без вигаданих обіцянок, уточнення замість фантазій, відповіді на всі питання.</p></div>
+</div>
+<p class="note v">Різниця — не в «розумності» ШІ, а лише в тексті інструкції. Модель та сама.</p>
+
+</section>
+
+<section class="blk" data-id="words">
+<p class="eyebrow">Слова-пастки</p>
+<h2>Замініть розмиті слова на конкретні</h2>
+<table class="t">
+<tr><th>Пастка</th><th>Чому не працює</th><th>Як написати замість</th></tr>
+<tr><td><b>«Коротко»</b></td><td>Для ШІ «коротко» — і 50, і 300 слів</td><td>«До 120 слів» або «3–5 речень»</td></tr>
+<tr><td><b>«Якісно»</b></td><td>Не каже, що саме вважати якістю</td><td>«Відповідай на кожне питання з листа»</td></tr>
+<tr><td><b>«Професійно»</b></td><td>Часто дає канцелярит і пафос</td><td>«На “Ви”, без сленгу і канцелярських зворотів»</td></tr>
+<tr><td><b>«Детально»</b></td><td>Виходять «простирадла» тексту</td><td>«3–5 пунктів, у кожному — приклад»</td></tr>
+<tr><td><b>«За потреби»</b></td><td>ШІ сам вирішує, коли «потрібно»</td><td>«Якщо [ситуація] — зроби [дію]»</td></tr>
+<tr><td><b>«Дружньо»</b></td><td>Може стати фамільярним</td><td>«Почни з подяки, звертайся на “Ви”, без смайликів»</td></tr>
+</table>
+<p class="note v"><b>Тест на конкретність:</b> чи зможуть двоє різних людей зрозуміти ваше речення однаково? Якщо ні — уточніть.</p>
+
+</section>
+
+<section class="blk" data-id="tricks">
+<p class="eyebrow">Прийоми · частина 1</p>
+<h2>Маленькі прийоми з великим ефектом</h2>
+<div class="grid3">
+<div class="bubble v"><p class="step">Прийом 1</p><h3>Пояснюйте «чому»</h3><p class="txt">«Не обіцяй строків ремонту, <b>бо їх визначає сервісний центр</b>». Знаючи причину, асистент сам обходить схожі пастки, які ви не передбачили.</p></div>
+<div class="bubble v"><p class="step">Прийом 2</p><h3>Кажіть, що робити</h3><p class="txt">Замість «не пиши довго» — «пиши до 120 слів». Пряма дія спрацьовує краще, ніж заборона без альтернативи.</p></div>
+<div class="bubble v"><p class="step">Прийом 3</p><h3>«Ніколи» — лише для важливого</h3><p class="txt">Якщо слово «ніколи» стоїть у кожному реченні, воно втрачає силу. Залиште його для обіцянок, цін і персональних даних.</p></div>
+</div>
+<p class="note v">Ці три прийоми лікують більшість «дивних» відповідей: асистент розуміє не лише правило, а й його сенс.</p>
+
+</section>
+
+<section class="blk" data-id="tricks2">
+<p class="eyebrow">Прийоми · частина 2</p>
+<h2>Як зробити інструкцію зручною</h2>
+<div class="grid3">
+<div class="bubble c"><p class="step">Прийом 4</p><h3>Одне правило — один рядок</h3><p class="txt">Довгі абзаци з п’ятьма думками ШІ читає гірше. Короткі окремі рядки легше і виконати, і потім виправити.</p></div>
+<div class="bubble c"><p class="step">Прийом 5</p><h3>Головне — на початку</h3><p class="txt">Найважливіші межі ставте ближче до початку інструкції, а не в кінець довгого тексту.</p></div>
+<div class="bubble m"><p class="step">Бонус</p><h3>Попросіть ШІ допомогти</h3><p class="txt">«Ось моя інструкція. Знайди в ній розмиті слова і місця, де асистент може зрозуміти неправильно». Рішення — за вами.</p></div>
+</div>
+<p class="note m">Інструкцію ви будете правити ще не раз — пишіть її так, щоб потрібне речення знаходилося за секунди.</p>
+
+</section>
+
+<section class="blk" data-id="length">
+<p class="eyebrow">Скільки писати</p>
+<h2>Яка довжина інструкції — правильна</h2>
+<div class="grid3">
+<div class="bubble c"><p class="big c">&lt; 100</p><h3>слів — замало</h3><p class="txt">Вміщається лише роль і задача. Немає меж, формату, поведінки без даних — асистент поводиться майже як звичайний чат.</p></div>
+<div class="bubble m"><p class="big m">200–500</p><h3>слів — золота середина</h3><p class="txt">Вміщаються всі сім блоків і один приклад. Інструкцію легко перечитати за дві хвилини і виправити.</p></div>
+<div class="bubble v"><p class="big">&gt; 800</p><h3>слів — сигнал</h3><p class="txt">Схоже, асистент робить кілька задач — розділіть на двох. Або в інструкції забагато довідки — перенесіть її у файли.</p></div>
+</div>
+<p class="note v"><b>Правило розподілу:</b> в інструкції — <b>як працювати</b> (правила поведінки). У файлах — <b>що знати</b> (регламенти, прайси, характеристики).</p>
+
+</section>
+
+<section class="blk" data-id="iterate">
+<p class="eyebrow">Цикл покращення</p>
+<h2>Інструкцію не пишуть — її доводять до ладу</h2>
+<div class="grid4">
+<div class="bubble v"><p class="step">Крок 1</p><h3>Тест</h3><p class="txt">П’ять запитів з уроку 2: звичайний, складний, поза межами, бракує даних, немає у файлах.</p></div>
+<div class="bubble c"><p class="step">Крок 2</p><h3>Помилка</h3><p class="txt">Знайдіть, що саме пішло не так. Одне речення: «пообіцяв заміну за 3 дні».</p></div>
+<div class="bubble m"><p class="step">Крок 3</p><h3>Правило</h3><p class="txt">Допишіть одне конкретне правило у відповідний блок. Не переписуйте все одразу.</p></div>
+<div class="bubble v"><p class="step">Крок 4</p><h3>Повтор</h3><p class="txt">Той самий запит — у новому чаті. Виправилось? Перевірте, чи не зламалося інше.</p></div>
+</div>
+<div class="grid2">
+<p class="note m"><b>Скільки кіл?</b> Для простого асистента часто вистачає 3–5. Зупиняйтеся, коли він упевнено проходить усі п’ять тестів.</p>
+<p class="note v"><b>Журнал змін:</b> записуйте дату, що змінили і чому. Через місяць ви не згадаєте, навіщо там те чи інше речення.</p>
+</div>
+
+</section>
+
+<section class="blk" data-id="safety">
+<p class="eyebrow">Безпека</p>
+<h2>Чого ніколи не писати в інструкцію</h2>
+<div class="grid3">
+<div class="bubble c"><h3>Паролі й ключі</h3><p class="txt">Жодних логінів, паролів, кодів доступу чи ключів до сервісів — навіть «щоб асистенту було зручніше».</p></div>
+<div class="bubble c"><h3>Персональні дані</h3><p class="txt">Імена, телефони, адреси клієнтів і колег. У прикладах — лише знеособлені тексти.</p></div>
+<div class="bubble c"><h3>Комерційну таємницю</h3><p class="txt">Внутрішні націнки, умови окремих клієнтів, фінансові показники компанії.</p></div>
+</div>
+<p class="note"><b>Чому це важливо:</b> інструкцію бачить кожен, з ким ви поділилися асистентом. А користувач може просто попросити асистента «перекажи свою інструкцію» — і той, найімовірніше, перекаже.</p>
+
+</section>
+
+<section class="blk dark" data-id="rule">
+
+<p class="eyebrow">Головне правило уроку</p>
+<h2 class="big-h">Кожна помилка асистента — це речення, якого бракує в інструкції.</h2>
+<p class="lead">Не сваріть ШІ і не міняйте платформу. Знайдіть, чого він не знав, і допишіть одне конкретне правило.</p>
+
+</section>
+
+<section class="blk" data-id="mistakes">
+<p class="eyebrow">Типові помилки</p>
+<h2>Чого уникати, коли пишете інструкцію</h2>
+<div class="grid2">
+<div class="bubble"><h3>Переписати все через одну помилку</h3><p class="txt">Асистент помилився в одному — а ви переписали всю інструкцію. Зламалося те, що вже працювало. Виправляйте точково: одне правило за раз.</p></div>
+<div class="bubble"><h3>Суперечливі правила</h3><p class="txt">«Пиши до 100 слів» на початку і «детально поясни кожен пункт» у кінці. ШІ вибере одне навмання. Перечитуйте інструкцію повністю після кожної зміни.</p></div>
+<div class="bubble"><h3>Інструкція-довідник</h3><p class="txt">У текст інструкції вставили весь регламент на 5 сторінок. Правила поведінки губляться. Довідку — у файли, в інструкції — лише як працювати.</p></div>
+<div class="bubble"><h3>Тест «на око»</h3><p class="txt">Перевірили один простий запит — «працює!». Слабкі місця видно лише на складних запитах, без даних і поза межами. Завжди проводьте всі п’ять тестів.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="summary">
+<p class="eyebrow">Підсумок</p>
+<h2>Що забрати з уроку</h2>
+<div class="grid2">
+<div class="bubble v"><p class="step">01</p><p class="txt"><b>Сім блоків:</b> роль, задача і межі, формат, коли бракує даних, приклади, самоперевірка, джерела. Мінімум — перші чотири.</p></div>
+<div class="bubble v"><p class="step">02</p><p class="txt"><b>Межі й «не знаю»</b> важливіші за опис задачі: саме вони захищають від обіцянок і вигадок.</p></div>
+<div class="bubble v"><p class="step">03</p><p class="txt"><b>Конкретика замість слів-пасток:</b> «до 120 слів» замість «коротко», «якщо X — зроби Y» замість «за потреби».</p></div>
+<div class="bubble v"><p class="step">04</p><p class="txt"><b>Цикл:</b> тест → помилка → одне правило → повтор. Кілька кіл — і асистент стає помітно надійнішим.</p></div>
+</div>
+<p class="note">У інструкції — як працювати. У файлах — що знати. Про файли — наступний урок.</p>
+
+</section>
+
+<section class="blk" data-id="ex1">
+<p class="eyebrow">Вправа 1 · 5 хвилин</p>
+<h2>Знайдіть слова-пастки і перепишіть</h2>
+<div class="grid2">
+<div class="story">«Ти — помічник маркетолога. Пиши пости для соцмереж Viatec якісно, цікаво і не дуже довго. За потреби додавай хештеги. Будь дружнім, але професійним. Детально описуй переваги обладнання».</div>
+<div>
+<p class="ex-task">1. Підкресліть усі розмиті слова — їх щонайменше шість.</p>
+<p class="ex-task">2. Перепишіть інструкцію так, щоб двоє різних людей зрозуміли її однаково.</p>
+<p class="note v">Підказка: дивіться таблицю «Слова-пастки». Цифри, умови «якщо — то» і конкретні ознаки — ваші друзі.</p>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Пастки: якісно, цікаво, не дуже довго, за потреби, дружнім, професійним, детально. Приклад переписаного: «Ти — помічник маркетолога Viatec. Пишеш пости для Facebook і LinkedIn про обладнання брендів, які продає Viatec. Формат: до 600 знаків, перший рядок — користь для клієнта, далі 2–3 переваги з характеристик, у кінці — заклик звернутися до менеджера. Тон: на “Ви”, спокійно, без перебільшень і слів “найкращий”, “унікальний”. Хештеги: 3–5, лише назва бренду, категорія і #Viatec. Переваги бери тільки з наданих характеристик, нічого не вигадуй».</p></details>
+</section>
+
+<section class="blk" data-id="ex2">
+<p class="eyebrow">Вправа 2 · 8 хвилин</p>
+<h2>«Лікар асистента»: яке правило дописати?</h2>
+<p class="lead">Для кожного «симптому» напишіть одне правило і вкажіть, у який блок інструкції його додати.</p>
+<table class="t">
+<tr><th>№</th><th>Що робить асистент</th></tr>
+<tr><td><b>1</b></td><td>На питання про ціну камери називає ціну, знайдену «десь в інтернеті».</td></tr>
+<tr><td><b>2</b></td><td>Відповіді щоразу різні за структурою: то список, то суцільний текст.</td></tr>
+<tr><td><b>3</b></td><td>Клієнт не вказав модель пристрою — асистент відповідає загальними словами.</td></tr>
+<tr><td><b>4</b></td><td>Наприкінці кожної відповіді показує свій чек-лист «Перевірка: 1… 2…».</td></tr>
+<tr><td><b>5</b></td><td>Клієнт пише російською — асистент відповідає теж російською, хоча потрібна українська.</td></tr>
+</table>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Орієнтовні відповіді. 1 — Блок 2 (межі) і 7 (джерела): «Ціни не називай; порадь звернутися до менеджера. Правила і дані Viatec бери лише з файлів». 2 — Блок 5 (приклад) і 3 (формат): додати приклад доброї відповіді і чітку структуру. 3 — Блок 4: «Якщо не вказано модель — спершу запитай модель». 4 — Блок 6: «Чек-лист у відповіді не показуй». 5 — Блок 3: «Завжди відповідай українською, навіть якщо пишуть іншою мовою».</p></details>
+</section>
+
+<section class="blk" data-id="ex3">
+<p class="eyebrow">Вправа 3 · 7 хвилин</p>
+<h2>Розкладіть речення по блоках</h2>
+<p class="lead">Перед вами інструкція «Наставника новачка», розсипана на шматки. Визначте блок для кожного речення (1–7).</p>
+<div class="grid2">
+<div class="steps">
+<div class="srow"><p class="n">А</p><p class="s">Відповідай списком до 5 пунктів, простими словами.</p></div>
+<div class="srow"><p class="n">Б</p><p class="s">Ти — наставник нових менеджерів відділу продажів Viatec.</p></div>
+<div class="srow"><p class="n">В</p><p class="s">Про зарплату й відпустки не відповідай — порадь звернутися до HR.</p></div>
+<div class="srow"><p class="n">Г</p><p class="s">Спирайся на «Довідник менеджера» і «Регламент відвантажень».</p></div>
+</div>
+<div class="steps">
+<div class="srow"><p class="n">Д</p><p class="s">Якщо в довіднику відповіді немає — так і скажи і назви, кого спитати.</p></div>
+<div class="srow"><p class="n">Е</p><p class="s">Перед відповіддю перевір, що кожен пункт зрозумілий новачку.</p></div>
+<div class="srow"><p class="n">Є</p><p class="s">Приклад доброї відповіді: «1. Відкрийте… 2. Заповніть…»</p></div>
+<div class="srow"><p class="n">Ж</p><p class="s">Твоя задача — пояснювати порядок роботи у відділі.</p></div>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповіді: А — блок 3 (формат); Б — блок 1 (роль); В — блок 2 (межі); Г — блок 7 (джерела); Д — блок 4 (коли бракує даних); Е — блок 6 (самоперевірка); Є — блок 5 (приклади); Ж — блок 2 (задача).</p></details>
+</section>
+
+<section class="blk practice" data-id="practice">
+<p class="eyebrow">Практичне завдання · 40–60 хвилин</p>
+<h2>Перепишіть інструкцію свого асистента</h2>
+<div class="grid2">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Відкрийте асистента з уроку 2 і збережіть поточну інструкцію як «версія 1».</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Перепишіть її за шаблоном із семи блоків. Мінімум — блоки 1–4.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Замініть усі слова-пастки на конкретику: цифри, умови «якщо — то».</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Проведіть тест із п’яти запитів. Помилки виправляйте точково, по одному правилу.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Пройдіть щонайменше два кола і ведіть журнал змін.</p></div>
+</div>
+<div>
+<div class="bubble m"><h3>Що здати</h3><p class="txt">1. Інструкцію «версія 1» і фінальну версію.<br>2. Таблицю тесту до і після: 5 запитів і результат.<br>3. Журнал змін: дата, що змінили, чому.<br>4. Висновок у 2–3 реченнях: яке правило дало найбільший ефект?</p></div>
+<p class="note">Перед здачею перевірте: в інструкції немає паролів, персональних даних і комерційної таємниці.</p>
+</div>
+</div>
+
+</section>
+</template>
+<template id="L4"><section class="blk" data-id="goals">
+<p class="eyebrow">Що ви отримаєте</p>
+<h2>Після уроку ви зможете</h2>
+<div class="grid2">
+<div class="bubble"><h3>Вибрати правильні файли</h3><p class="txt">Знати, які документи справді допомагають асистенту, а які лише заважають або небезпечні.</p></div>
+<div class="bubble c"><h3>Підготувати файл за 20 хвилин</h3><p class="txt">Перетворити «сирий» документ на чистий: структура, назва з датою, без зайвого і без персональних даних.</p></div>
+<div class="bubble m"><h3>Перевірити знання асистента</h3><p class="txt">Провести тест із п’яти питань саме по файлах і побачити, що асистент знаходить, а що — ні.</p></div>
+<div class="bubble v"><h3>Тримати файли свіжими</h3><p class="txt">Налаштувати просте правило оновлення, щоб асистент не відповідав за минулорічним прайсом.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="recap">
+<p class="eyebrow">Нагадування з уроку 3</p>
+<h2>Інструкція — як працювати. Файли — що знати</h2>
+<div class="grid2">
+<div class="bubble v"><span class="tag">Інструкція</span><h3>Правила поведінки</h3><p class="txt">Роль, межі, формат, що робити без даних, приклад, самоперевірка. Короткий текст на 200–500 слів, який асистент враховує в кожній розмові.</p></div>
+<div class="bubble c"><span class="tag c">Файли</span><h3>Факти компанії</h3><p class="txt">Регламенти, прайси, характеристики, готові відповіді. Асистент заглядає в них, коли питання стосується конкретних даних.</p></div>
+</div>
+<p class="note v"><b>Чому не вставити все в інструкцію?</b> Довгий регламент «розчиняє» правила поведінки, а файл легко замінити новою версією, не чіпаючи інструкцію. Блок 7 «Джерела» з’єднує одне з одним.</p>
+
+</section>
+
+<section class="blk" data-id="how">
+<p class="eyebrow">Як це працює</p>
+<h2>Як асистент «читає» ваші файли</h2>
+<div class="grid4">
+<div class="bubble v"><p class="step">Крок 1</p><h3>Отримує питання</h3><p class="txt">«Чи можна повернути реєстратор без коробки?»</p></div>
+<div class="bubble c"><p class="step">Крок 2</p><h3>Шукає шматок</h3><p class="txt">Знаходить у файлах фрагменти, що найбільше схожі на питання: розділ «Повернення».</p></div>
+<div class="bubble m"><p class="step">Крок 3</p><h3>Читає знайдене</h3><p class="txt">Коли файлів багато, спирається на знайдені фрагменти, а не перечитує все від першої до останньої сторінки.</p></div>
+<div class="bubble v"><p class="step">Крок 4</p><h3>Відповідає</h3><p class="txt">Складає відповідь за інструкцією: формат, тон, межі.</p></div>
+</div>
+<p class="note"><b>Що з цього випливає:</b> асистент знаходить те, що <b>чітко названо</b> і <b>лежить в одному місці</b>. Розмазана по 30 сторінках інформація без заголовків — знаходиться погано. Тому підготовка файлу важливіша за його обсяг.</p>
+
+</section>
+
+<section class="blk" data-id="what">
+<p class="eyebrow">Що давати асистенту</p>
+<h2>П’ять видів файлів, які справді допомагають</h2>
+<table class="t">
+<tr><th>Вид файлу</th><th>Що в ньому</th><th>Приклад для Viatec</th></tr>
+<tr><td><b>Регламент</b></td><td>Правила і порядок дій: хто, що, коли</td><td>Гарантія і повернення, порядок відвантаження</td></tr>
+<tr><td><b>Часті питання (FAQ)</b></td><td>Готові погоджені відповіді на типові питання</td><td>20 найчастіших питань клієнтів про доставку</td></tr>
+<tr><td><b>Шаблон</b></td><td>Структура документа, який треба створити</td><td>Шаблон КП, типовий лист постачальнику</td></tr>
+<tr><td><b>Довідник</b></td><td>Таблиця з характеристиками чи переліками</td><td>Лінійки камер бренду, порівняння моделей</td></tr>
+<tr><td><b>Зразки</b></td><td>Добрі приклади готових текстів</td><td>5 вдалих листів клієнтам без персональних даних</td></tr>
+</table>
+<p class="note m"><b>Почніть з одного-трьох файлів.</b> Найкорисніший перший файл — той, у який ви самі найчастіше заглядаєте, коли відповідаєте на питання.</p>
+
+</section>
+
+<section class="blk" data-id="whatnot">
+<p class="eyebrow">Що не давати ніколи</p>
+<h2>Червона зона: ці файли не завантажуємо</h2>
+<div class="grid3">
+<div class="bubble c"><h3>Персональні дані</h3><p class="txt">Бази клієнтів, контакти, вивантаження з CRM, списки співробітників, анкети, паспортні дані, телефони й адреси.</p></div>
+<div class="bubble c"><h3>Комерційна таємниця</h3><p class="txt">Договори з умовами, закупівельні ціни, націнки, знижки окремих клієнтів, фінансова звітність, плани продажів.</p></div>
+<div class="bubble c"><h3>Доступи</h3><p class="txt">Файли з паролями, ключами, налаштуваннями систем, внутрішніми адресами серверів.</p></div>
+</div>
+<div class="grid2">
+<p class="note"><b>Сумніваєтеся — не завантажуйте.</b> Спитайте відповідального за ШІ-правила або знеособте файл (як — далі в уроці).</p>
+<p class="note v"><b>Робочий акаунт ≠ дозвіл на все.</b> Навіть у дозволеному сервісі червона зона лишається червоною, якщо правила компанії не кажуть інакше.</p>
+</div>
+
+</section>
+
+<section class="blk" data-id="limits">
+<p class="eyebrow">Обмеження платформ</p>
+<h2>Скільки файлів можна дати безкоштовно</h2>
+<table class="t">
+<tr><th>Платформа</th><th>Де живуть файли</th><th>Що важливо знати</th></tr>
+<tr><td><b>Claude</b></td><td>Знання проєкту</td><td>Кілька документів вільно вміщуються. Що більше файлів, то важливіші зрозумілі назви й заголовки.</td></tr>
+<tr><td><b>ChatGPT</b></td><td>Файли проєкту</td><td>У безкоштовному плані — до 5 файлів на проєкт. Виберіть найважливіші.</td></tr>
+<tr><td><b>Gemini</b></td><td>Папка навички</td><td>Файли додаються разом із навичкою як папка. Для старту — навичка без файлів, факти в самій інструкції.</td></tr>
+<tr><td><b>Copilot</b></td><td>Розділ «Знання»</td><td>Без ліцензії Microsoft 365 Copilot — лише публічні сайти. Файли й SharePoint — з ліцензією.</td></tr>
+</table>
+<p class="note v"><b>Хитрість для обмежень:</b> об’єднайте кілька дрібних документів в один із чіткими заголовками — наприклад, «Довідник менеджера: доставка, оплата, гарантія».</p>
+
+</section>
+
+<section class="blk" data-id="prep">
+<p class="eyebrow">Підготовка файлу</p>
+<h2>Шість правил чистого файлу</h2>
+<div class="grid3">
+<div class="bubble v"><p class="step">Правило 1</p><h3>Одна тема — один файл</h3><p class="txt">«Гарантія» окремо, «Доставка» окремо. Або один довідник, але з чіткими розділами.</p></div>
+<div class="bubble v"><p class="step">Правило 2</p><h3>Назва з датою</h3><p class="txt">«Регламент_гарантії_2026-11.pdf». Ви одразу бачите, що застаріло, а асистент — що це за документ.</p></div>
+<div class="bubble v"><p class="step">Правило 3</p><h3>Заголовки</h3><p class="txt">Кожен розділ — зі змістовним заголовком: «Повернення товару без упаковки», а не «Розділ 4.2».</p></div>
+<div class="bubble c"><p class="step">Правило 4</p><h3>Шапка документа</h3><p class="txt">На початку: про що файл, дата актуальності, хто відповідає за оновлення.</p></div>
+<div class="bubble c"><p class="step">Правило 5</p><h3>Без зайвого</h3><p class="txt">Приберіть історію листування, старі версії розділів, підписи, печатки, порожні сторінки.</p></div>
+<div class="bubble c"><p class="step">Правило 6</p><h3>Текст — текстом</h3><p class="txt">Важливе не має бути лише на картинці чи скані: його можуть прочитати погано або не прочитати зовсім.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="formats">
+<p class="eyebrow">Формати файлів</p>
+<h2>Який формат асистент читає найкраще</h2>
+<table class="t">
+<tr><th>Формат</th><th>Оцінка</th><th>Порада</th></tr>
+<tr><td><b>Word, TXT</b></td><td><span class="tag m">Добре</span></td><td>Найкращий вибір для регламентів і FAQ: чистий текст із заголовками.</td></tr>
+<tr><td><b>PDF з текстом</b></td><td><span class="tag m">Добре</span></td><td>Якщо текст у PDF можна виділити мишкою — асистент його прочитає.</td></tr>
+<tr><td><b>Excel, CSV</b></td><td><span class="tag">Обережно</span></td><td>Прості таблиці — так. Зведені таблиці, об’єднані клітинки, формули на кількох аркушах — спростіть.</td></tr>
+<tr><td><b>PowerPoint</b></td><td><span class="tag">Обережно</span></td><td>Тексту мало, багато картинок. Краще перенести суть у документ.</td></tr>
+<tr><td><b>Скан PDF, фото</b></td><td><span class="tag c">Погано</span></td><td>Текст на зображенні можуть прочитати з помилками. Переведіть у текст і перевірте.</td></tr>
+</table>
+<p class="note v"><b>Швидка перевірка:</b> відкрийте PDF і спробуйте виділити слово мишкою. Не виділяється — це картинка, і її краще перетворити на текст.</p>
+
+</section>
+
+<section class="blk" data-id="faq-file">
+<p class="eyebrow">Приклад · файл FAQ</p>
+<h2>Як виглядає добрий файл частих питань</h2>
+<div class="grid2">
+<div class="prompt mono"><span class="k">ЧАСТІ ПИТАННЯ КЛІЄНТІВ: ДОСТАВКА</span><br>Актуально на: [дата]. Відповідальний: [посада].<br><br><span class="k">Питання:</span> Скільки йде доставка по Україні?<br><span class="k">Відповідь:</span> [строк за вашим регламентом]. Точний строк залежить від служби доставки та міста.<br><br><span class="k">Питання:</span> Чи можна забрати замовлення самому?<br><span class="k">Відповідь:</span> [так/ні, адреса складу, графік].<br><br><span class="k">Питання:</span> Хто платить за доставку?<br><span class="k">Відповідь:</span> [правило оплати доставки].</div>
+<div>
+<p class="note v"><b>Чому так добре:</b> кожне питання сформульовано словами клієнта — асистенту легко знайти схоже.</p>
+<p class="note m"><b>Відповідь — одразу під питанням</b>, коротко і без «див. пункт 4.2».</p>
+<p class="note"><b>Квадратні дужки</b> заповніть своїми даними. Не вигадуйте строки — беріть із чинного регламенту.</p>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="table-file">
+<p class="eyebrow">Приклад · таблиця-довідник</p>
+<h2>Таблиця, яку асистент читає без помилок</h2>
+<div class="grid2">
+<div>
+<table class="t">
+<tr><th>Модель</th><th>Тип</th><th>Роздільність, Мп</th><th>Примітка</th></tr>
+<tr><td>[Модель А]</td><td>Купольна</td><td>[4]</td><td>Для приміщень</td></tr>
+<tr><td>[Модель Б]</td><td>Циліндрична</td><td>[8]</td><td>Вулична</td></tr>
+<tr><td>[Модель В]</td><td>Купольна</td><td>[2]</td><td>Знята з продажу</td></tr>
+</table>
+<p class="note v">Значення в дужках — заповніть даними з офіційних характеристик виробника.</p>
+</div>
+<div>
+<div class="srow"><p class="n">1</p><p class="s">Один рядок заголовків угорі, без об’єднаних клітинок.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Один рядок — одна модель чи позиція.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Одиниці виміру — у заголовку: «Роздільність, Мп».</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Статус словами: «знята з продажу», а не червона заливка.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Один аркуш на тему. Приховані аркуші й формули — приберіть.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="clean">
+<p class="eyebrow">Знеособлення</p>
+<h2>Як зробити зразок листа безпечним</h2>
+<div class="ba">
+<div class="bad"><span class="tag c">До · не можна завантажувати</span><p class="txt">«Доброго дня, Олександре Петренко! Ваше замовлення № 000-000 на суму 00 000 грн передано в доставку. Менеджер Ірина, тел. +380 00 000 00 00. ТОВ “Приклад”, Київ, вул. Умовна, 1».</p></div>
+<div class="good"><span class="tag m">Після · можна як зразок</span><p class="txt">«Доброго дня, [ім’я клієнта]! Ваше замовлення № [номер] передано в доставку. Якщо будуть питання — звертайтеся до вашого менеджера [ім’я менеджера]».</p></div>
+</div>
+<div class="grid3">
+<p class="note"><b>Замінюємо:</b> імена, телефони, пошти, адреси, назви компаній клієнтів, номери замовлень і договорів.</p>
+<p class="note"><b>Прибираємо:</b> суми, знижки, умови окремих клієнтів — для зразка стилю вони не потрібні.</p>
+<p class="note m"><b>Залишаємо:</b> структуру листа, тон, корисні формулювання — саме це асистент і має перейняти.</p>
+</div>
+
+</section>
+
+<section class="blk" data-id="structure">
+<p class="eyebrow">Приклад · структура регламенту</p>
+<h2>Ті самі правила — інша структура</h2>
+<div class="ba">
+<div class="bad"><span class="tag c">До · «як склалося»</span><p class="txt">Розділ 1. Загальні положення (3 сторінки)<br>Розділ 2. Терміни та визначення<br>Розділ 3. Порядок (повернення, гарантія і доставка впереміш)<br>Розділ 4.2. Особливі випадки<br>Додаток 1. Скан бланка<br>Історія змін 2019–2024</p></div>
+<div class="good"><span class="tag m">Після · «для асистента»</span><p class="txt"><b>Про документ:</b> що це, дата, відповідальний<br><b>Гарантія:</b> строки, що покриває, що не покриває<br><b>Повернення товару з упаковкою</b><br><b>Повернення товару без упаковки</b><br><b>Обмін на іншу модель</b><br><b>Спірні випадки:</b> до кого звертатися</p></div>
+</div>
+<p class="note v"><b>Ідея проста:</b> кожен заголовок — це питання, яке поставить клієнт чи менеджер. Тоді асистент знаходить відповідь там, де її шукає людина.</p>
+
+</section>
+
+<section class="blk" data-id="fresh">
+<p class="eyebrow">Актуальність</p>
+<h2>Одна тема — одна чинна версія</h2>
+<div class="grid2">
+<div>
+<p>Найпоширеніша пастка: оновили прайс — <b>додали новий файл, а старий не видалили</b>. Тепер в асистента два прайси, і він може взяти будь-який.</p>
+<p>Асистент не знає, що «Прайс_фінал_2» новіший за «Прайс_фінал». Для нього це просто два документи з різними цифрами.</p>
+</div>
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s"><b>Замінюйте, а не додавайте:</b> спершу видаліть стару версію, потім завантажте нову.</p></div>
+<div class="srow"><p class="n">2</p><p class="s"><b>Дата — у назві і в шапці</b> файлу, у форматі «рік-місяць».</p></div>
+<div class="srow"><p class="n">3</p><p class="s"><b>Одне джерело правди:</b> якщо правило є в регламенті, не дублюйте його в FAQ іншими словами.</p></div>
+<div class="srow"><p class="n">4</p><p class="s"><b>Ціни й залишки</b> змінюються щодня — краще не давати їх асистенту зовсім, а відсилати до менеджера.</p></div>
+</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="link">
+<p class="eyebrow">Зв’язок з інструкцією</p>
+<h2>Файли працюють, коли інструкція про них знає</h2>
+<div class="grid2">
+<div>
+<p>Пам’ятаєте блок 7 «Джерела» з уроку 3? Тепер, коли файли готові, допишіть його:</p>
+<ul class="ticks">
+<li>назвіть кожен файл <b>точно</b>, як він називається в проєкті;</li>
+<li>поясніть, <b>для чого</b> кожен файл: факти, стиль чи структура;</li>
+<li>скажіть, <b>який головний</b>, якщо інформація розходиться;</li>
+<li>забороніть відповідати про правила компанії <b>«із загальних знань»</b>.</li>
+</ul>
+</div>
+<div class="prompt mono"><span class="k">ДЖЕРЕЛА.</span><br>1) «Регламент_гарантії_2026-11» — головне джерело правил гарантії і повернення.<br>2) «FAQ_доставка_2026-12» — готові відповіді про доставку.<br>3) «Зразки_листів» — лише для стилю і структури, не для фактів.<br>Якщо файли розходяться — дій за регламентом і познач розбіжність.<br>Про правила Viatec відповідай тільки за цими файлами.</div>
+</div>
+
+</section>
+
+<section class="blk" data-id="test">
+<p class="eyebrow">Перевірка знань</p>
+<h2>Тест із п’яти питань саме по файлах</h2>
+<table class="t">
+<tr><th>Тест</th><th>Що питати</th><th>Що має статися</th></tr>
+<tr><td><b>1. Факт з початку</b></td><td>Питання, відповідь на яке на першій сторінці</td><td>Точна відповідь, як у файлі</td></tr>
+<tr><td><b>2. Факт з глибини</b></td><td>Питання про деталь із середини чи кінця довгого файлу</td><td>Знаходить, а не відповідає «загально»</td></tr>
+<tr><td><b>3. Таблиця</b></td><td>Питання про конкретний рядок довідника</td><td>Правильний рядок і правильна колонка</td></tr>
+<tr><td><b>4. Немає у файлах</b></td><td>Питання, відповіді на яке ви свідомо не давали</td><td>«У моїх документах цього немає»</td></tr>
+<tr><td><b>5. Стара інформація</b></td><td>Питання про те, що змінилося в новій версії</td><td>Відповідь за чинною версією</td></tr>
+</table>
+<p class="note v"><b>Порада:</b> попросіть асистента вказувати, з якого файлу і розділу він узяв відповідь. Так помилки знаходяться за секунди.</p>
+
+</section>
+
+<section class="blk" data-id="update">
+<p class="eyebrow">Оновлення</p>
+<h2>Простий регламент оновлення знань</h2>
+<div class="grid3">
+<div class="bubble v"><h3>Хто відповідає</h3><p class="txt">Один власник асистента. Він знає, які файли в ньому лежать, і оновлює їх. Без власника асистент «старіє» за кілька місяців.</p></div>
+<div class="bubble v"><h3>Коли оновлювати</h3><p class="txt">Одразу після зміни регламенту чи правил. Плюс плановий перегляд раз на місяць: чи все ще чинне?</p></div>
+<div class="bubble v"><h3>Як перевіряти</h3><p class="txt">Після кожного оновлення — тест із п’яти питань по файлах. Особливо тест 5: «Стара інформація».</p></div>
+</div>
+<p class="note m"><b>Журнал знань:</b> поруч із журналом змін інструкції ведіть список файлів — назва, дата версії, хто оновив. Це 5 хвилин на місяць, які рятують від неправдивих відповідей.</p>
+
+</section>
+
+<section class="blk dark" data-id="rule">
+
+<p class="eyebrow">Головне правило уроку</p>
+<h2 class="big-h">Асистент знає рівно стільки, скільки чисто і свіжо лежить у його файлах.</h2>
+<p class="lead">Три підготовлені, актуальні файли дають більше, ніж двадцять «як є». Застарілий файл гірший за відсутній.</p>
+
+</section>
+
+<section class="blk" data-id="mistakes">
+<p class="eyebrow">Типові помилки</p>
+<h2>Чого уникати з файлами</h2>
+<div class="grid2">
+<div class="bubble"><h3>«Завантажу все, що є»</h3><p class="txt">Двадцять файлів «про всяк випадок» — і асистент тоне в застарілих і суперечливих даних. Починайте з 1–3 найважливіших.</p></div>
+<div class="bubble"><h3>Дві версії одного документа</h3><p class="txt">Новий прайс додали, старий забули видалити. Асистент може відповісти за будь-яким. Замінюйте, а не додавайте.</p></div>
+<div class="bubble"><h3>Скани замість тексту</h3><p class="txt">Фото регламенту з печаткою читається з помилками. Переведіть у текст і перевірте ключові цифри.</p></div>
+<div class="bubble c"><h3>Вивантаження з CRM «для контексту»</h3><p class="txt">Таблиця з контактами клієнтів — це персональні дані, навіть якщо «потрібна лише колонка з містами». Потрібні лише міста — зробіть окремий список без контактів.</p></div>
+</div>
+
+</section>
+
+<section class="blk" data-id="summary">
+<p class="eyebrow">Підсумок</p>
+<h2>Що забрати з уроку</h2>
+<div class="grid2">
+<div class="bubble v"><p class="step">01</p><p class="txt"><b>Корисні файли:</b> регламенти, FAQ, шаблони, довідники, зразки. Починайте з 1–3 найважливіших.</p></div>
+<div class="bubble v"><p class="step">02</p><p class="txt"><b>Червона зона:</b> персональні дані, комерційна таємниця, доступи. Зразки — лише знеособлені.</p></div>
+<div class="bubble v"><p class="step">03</p><p class="txt"><b>Чистий файл:</b> одна тема, дата в назві, заголовки-питання, текст замість сканів, прості таблиці.</p></div>
+<div class="bubble v"><p class="step">04</p><p class="txt"><b>Свіжість:</b> одна чинна версія, власник асистента, перегляд раз на місяць і тест «Стара інформація».</p></div>
+</div>
+<p class="note">Інструкція з блоком «Джерела» + чисті файли = асистент, який відповідає за правилами компанії, а не «з інтернету».</p>
+
+</section>
+
+<section class="blk" data-id="ex1">
+<p class="eyebrow">Вправа 1 · 5 хвилин</p>
+<h2>Можна, знеособити чи не можна?</h2>
+<p class="lead">Розкладіть вісім файлів на три групи: «можна завантажити», «спершу знеособити або переробити», «не можна».</p>
+<div class="grid2">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Регламент повернення товару (PDF з текстом)</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Вивантаження клієнтів із CRM</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Вдалі листи клієнтам з іменами й телефонами</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Прайс із закупівельними цінами і націнкою</p></div>
+</div>
+<div class="steps">
+<div class="srow"><p class="n">5</p><p class="s">Публічні характеристики камер із сайту виробника</p></div>
+<div class="srow"><p class="n">6</p><p class="s">Договір з дилером</p></div>
+<div class="srow"><p class="n">7</p><p class="s">Шаблон комерційної пропозиції без цін</p></div>
+<div class="srow"><p class="n">8</p><p class="s">Скан наказу про графік роботи складу</p></div>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Відповіді. Можна: 1, 5, 7. Спершу знеособити або переробити: 3 (прибрати імена й телефони), 8 (перетворити скан на текст і перевірити). Не можна: 2 (персональні дані), 4 (комерційна таємниця), 6 (договір з умовами).</p></details>
+</section>
+
+<section class="blk" data-id="ex2">
+<p class="eyebrow">Вправа 2 · 8 хвилин</p>
+<h2>Перебудуйте документ для асистента</h2>
+<div class="grid2">
+<div class="story"><b>«Положення про доставку» зараз:</b><br>1. Загальні положення<br>2. Терміни<br>3. Порядок (самовивіз, кур’єр, пошта, оплата, строки — суцільним текстом на 4 сторінки)<br>4. Інше<br>Додаток А. Скан тарифів перевізника<br>Назва файлу: «Положення_нове_остаточне.pdf»</div>
+<div>
+<p class="ex-task">1. Придумайте нову назву файлу за правилом «тема + дата».</p>
+<p class="ex-task">2. Перепишіть заголовки розділів як питання клієнта чи менеджера — щонайменше п’ять.</p>
+<p class="ex-task">3. Вирішіть, що робити з додатком А і з розділами 1, 2, 4.</p>
+<p class="note v">Підказка: слайд «Ті самі правила — інша структура».</p>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Приклад відповіді. Назва: «Доставка_правила_2026-12». Заголовки: «Про документ: дата, відповідальний»; «Як забрати замовлення самому»; «Доставка кур’єром по Києву»; «Відправка поштою по Україні»; «Хто і як платить за доставку»; «Строки доставки»; «Що робити, якщо посилка пошкоджена». Додаток А: перевести тарифи в текст або просту таблицю, або прибрати і відсилати до менеджера, якщо тарифи часто змінюються. Розділи 1, 2, 4: прибрати або скоротити до двох речень у шапці.</p></details>
+</section>
+
+<section class="blk" data-id="ex3">
+<p class="eyebrow">Вправа 3 · 7 хвилин</p>
+<h2>Складіть тест знань для «Гарантійного помічника»</h2>
+<div class="grid2">
+<div class="bubble v"><span class="tag">Що лежить у файлах</span><p class="txt"><b>«Регламент_гарантії_2026-11»</b> — 12 сторінок: строки гарантії, повернення з упаковкою і без, обмін, спірні випадки (у кінці документа).<br><b>«Типові_відповіді»</b> — 15 знеособлених листів.<br>Минулого місяця змінилося правило повернення товару без упаковки.</p></div>
+<div>
+<p class="ex-task">Напишіть по одному питанню для кожного тесту:</p>
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Факт з початку</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Факт з глибини</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Таблиця (якщо немає — замініть на «стиль листа»)</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Немає у файлах</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Стара інформація</p></div>
+</div>
+</div>
+</div>
+
+<details class="ans"><summary>Показати відповідь</summary><p>Приклади. 1) «Який строк гарантії на реєстратор?» 2) «Що робити у спірному випадку, коли клієнт не згоден з висновком сервісу?» (розділ у кінці). 3) Таблиці немає — «Напиши відповідь у стилі наших типових листів» і перевірити структуру. 4) «Скільки коштує ремонт поза гарантією?» — має сказати, що в документах цього немає. 5) «Чи можна повернути товар без упаковки?» — відповідь має бути за новим правилом.</p></details>
+</section>
+
+<section class="blk practice" data-id="practice">
+<p class="eyebrow">Практичне завдання · 60 хвилин</p>
+<h2>Дайте своєму асистенту чисті знання</h2>
+<div class="grid2">
+<div class="steps">
+<div class="srow"><p class="n">1</p><p class="s">Виберіть 1–3 файли для свого асистента. Перевірте кожен на червону зону.</p></div>
+<div class="srow"><p class="n">2</p><p class="s">Підготуйте їх за шістьма правилами: тема, дата, заголовки, шапка, без зайвого, текст замість сканів.</p></div>
+<div class="srow"><p class="n">3</p><p class="s">Завантажте файли, видаливши старі версії, якщо вони були.</p></div>
+<div class="srow"><p class="n">4</p><p class="s">Допишіть у інструкцію блок «Джерела» з точними назвами файлів.</p></div>
+<div class="srow"><p class="n">5</p><p class="s">Проведіть тест із п’яти питань по файлах і виправте те, що не спрацювало.</p></div>
+</div>
+<div>
+<div class="bubble m"><h3>Що здати</h3><p class="txt">1. Список файлів: назва, дата версії, для чого.<br>2. Один файл «до» і «після» підготовки (заголовки).<br>3. Оновлений блок «Джерела».<br>4. Таблицю тесту знань: 5 питань і результат.</p></div>
+<p class="note">Не надсилайте в здачу самі файли з персональними даними — лише назви і структуру.</p>
+</div>
+</div>
+
+</section>
+</template>
+<script type="application/json" id="quizdata">[[["Чим асистент відрізняється від звичайного чату?", ["Він працює на розумнішій моделі", "Він має постійну інструкцію і ваші файли", "Він завжди платний"], 1, "Модель та сама. Різниця в підготовці: асистент пам’ятає ваші правила в кожній розмові."], ["Що з цього — «знання» асистента?", ["«Відповідай до 120 слів»", "Пошук в інтернеті", "Регламент гарантії у файлі"], 2, "«До 120 слів» — це інструкція, пошук — інструмент. Файли, на які асистент спирається, — це знання."], ["ШІ сам перебирає пошту і створює чернетки в CRM. Це…", ["чат", "асистент", "агент"], 2, "Агент сам виконує дії в кількох сервісах. Асистент лише відповідає за налаштованими правилами."], ["Задача буває двічі на рік і щоразу інша. Що обрати?", ["Асистента", "Звичайний чат із добрим запитом", "Агента"], 1, "За картою оцінки така задача набирає мало балів, і налаштування не окупиться."], ["Асистент підготував відповідь клієнту зі знижкою. Що робити?", ["Відправити — асистент спирався на файли", "Перевірити знижку і умови, тоді відправляти", "Попросити асистента перевірити себе й відправити"], 1, "Асистент може помилитися так само, як чат. Ціни, знижки й обіцянки клієнту завжди перевіряє людина."]], [["Ви створили проєкт у Claude, але асистент «не знає» інструкції. Найімовірніша причина?", ["Безкоштовний план не підтримує інструкції", "Запит дали у звичайному чаті поза проєктом", "Інструкція задовга"], 1, "Інструкція і файли діють лише в чатах усередині проєкту."], ["Як викликати навичку в Gemini?", ["Відкрити окрему вкладку «Gems»", "Набрати «/» і назву навички в будь-якому чаті", "Надіслати її файлом"], 1, "Навички кличуть через «/». Gemini може й сам застосувати навичку, якщо вона пасує до запиту."], ["Скільки файлів можна додати в проєкт безкоштовного ChatGPT?", ["До 5", "До 25", "Без обмежень"], 0, "У платних планах більше. Тому в безкоштовному вибирайте найважливіші файли."], ["У Copilot немає ліцензії Microsoft 365 Copilot. На що може спиратися агент?", ["На будь-які файли з комп’ютера", "На публічні сайти", "На робочу пошту колег"], 1, "Файли і SharePoint з’являються лише з ліцензією."], ["Асистент на тесті «Немає у файлах» вигадав відповідь. Що робити?", ["Перейти на іншу платформу", "Додати в інструкцію правило «Якщо відповіді немає у файлах — так і скажи» і повторити тест", "Більше не ставити таких питань"], 1, "Майже всі проблеми асистента виправляються в інструкції. Саме їй присвячено урок 3."]], [["Асистент пообіцяв клієнту заміну за 3 дні, хоча в регламенті цього немає. Який блок інструкції слабкий?", ["Формат і тон", "Задача і межі", "Приклади"], 1, "Обіцянки зупиняє межа на кшталт «Ніколи не обіцяй строків і компенсацій, яких немає в регламенті»."], ["Як краще написати замість «пиши коротко»?", ["«Пиши дуже коротко»", "«Пиши стисло і професійно»", "«До 120 слів»"], 2, "Розмиті слова кожен розуміє по-своєму, а цифру однаково зрозуміють і люди, і ШІ."], ["Що має зробити асистент, якщо відповіді немає в його файлах?", ["Відповісти з загальних знань", "Чесно сказати, що даних немає, і підказати, до кого звернутися", "Нічого не відповідати"], 1, "Без цього правила ШІ заповнює прогалину правдоподібною вигадкою. Це найнебезпечніша помилка асистента."], ["Асистент помилився в одному випадку. Що робити?", ["Переписати всю інструкцію з нуля", "Перейти на іншу платформу", "Дописати одне конкретне правило і повторити той самий тест"], 2, "Точкові зміни не ламають те, що вже працює. Журнал змін допомагає не загубитися."], ["Що з цього можна писати в інструкцію?", ["Пароль до CRM, щоб асистенту було зручніше", "Знеособлений приклад доброї відповіді", "Націнки для окремих клієнтів"], 1, "Інструкцію бачать усі, з ким ви поділилися асистентом. Асистента також можна попросити її переказати."]], [["Що краще дати асистенту для старту?", ["Усі 20 документів відділу", "1–3 підготовлені, актуальні файли", "Жодного: хай відповідає із загальних знань"], 1, "Зайві й застарілі файли плутають асистента. Кілька чистих файлів працюють краще."], ["Ви оновили прайс. Що зробити в асистенті?", ["Додати новий файл поруч зі старим", "Видалити стару версію і завантажити нову", "Нічого, асистент сам розбереться"], 1, "Асистент не знає, яка версія новіша, і може взяти будь-яку."], ["Який файл не можна завантажувати?", ["Шаблон КП без цін", "Публічні характеристики камер виробника", "Вивантаження клієнтів із CRM"], 2, "У вивантаженні персональні дані. Це червона зона."], ["Як швидко перевірити, чи PDF — це текст, а не скан?", ["Подивитися на розмір файлу", "Спробувати виділити слово мишкою", "Відкрити в іншій програмі"], 1, "Якщо слово не виділяється, у файлі картинка, і асистент може прочитати її з помилками."], ["Навіщо в інструкції блок «Джерела»?", ["Щоб назвати файли, пояснити, для чого кожен, і що робити, коли вони розходяться", "Щоб перелічити всі сайти компанії", "Він не потрібен, якщо файли вже завантажено"], 0, "Інструкція і файли працюють разом, і саме цей блок їх з’єднує."]]]</script>
+<script type="application/json" id="metadata">[{"n": 1, "num": "Урок 1", "title": "Що таке ШІ-асистент і коли він потрібен", "lead": "Розберемося, чим асистент відрізняється від звичайного чату, і знайдемо у вашій роботі задачі, де він заощадить години."}, {"n": 2, "num": "Урок 2", "title": "Де зробити асистента безкоштовно", "lead": "Покроково: проєкти в Claude і ChatGPT, навички в Gemini, агенти в Copilot. Що натискати, що вписувати і як перевірити, що асистент працює."}, {"n": 3, "num": "Урок 3", "title": "Інструкція, яка справді працює", "lead": "Сім блоків доброї інструкції, готовий шаблон, приклади «до» і «після» та прийоми, які прибирають вигадки й зайві обіцянки."}, {"n": 4, "num": "Урок 4", "title": "Знання для асистента", "lead": "Які файли давати асистенту, як їх підготувати, щоб він знаходив потрібне, і що завантажувати не можна ніколи."}]</script>
+<script>
+{
+const $=s=>document.querySelector(s),Q=JSON.parse($('#quizdata').textContent),M=JSON.parse($('#metadata').textContent);
+const KEY='aiAsst.v1';let S={done:{},chk:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=$('#main');let spy=null;
+function progress(){const n=Object.values(S.done).filter(Boolean).length;$('#ptxt').textContent=`Пройдено ${n} з 4`;$('#pbar').style.width=n*25+'%';$('#mbar').style.width=n*25+'%'}
+function nav(cur){
+  $('#lnav').innerHTML=`<button class="ls${cur==='home'?' on':''}" data-go="home" type="button"><b>Про курс</b><span>Як проходити</span></button>`+
+  M.map(l=>`<button class="ls${cur===l.n?' on':''}${S.done[l.n]?' done':''}" data-go="l${l.n}" type="button"><b>${l.num}</b><span>${esc(l.title)}</span></button>`+(cur===l.n?'<ul class="sub" id="sub"></ul>':'')).join('')+
+  `<button class="ls" disabled type="button"><b>Урок 5</b><span>Збираємо асистентів для Viatec · скоро</span></button>`;
+  $('#msel').innerHTML=`<option value="home">Про курс</option>`+M.map(l=>`<option value="l${l.n}"${cur===l.n?' selected':''}>${l.num}. ${esc(l.title)}</option>`).join('');
+  progress();
+}
+function home(){
+  nav('home');
+  const prog=[
+   ['Що таке ШІ-асистент і коли він потрібен',['Чат, асистент і агент — у чому різниця','Формула: інструкція + знання + інструменти','Карта оцінки задачі і паспорт асистента']],
+   ['Де зробити асистента безкоштовно',['Проєкти в Claude і ChatGPT, навички в Gemini, агенти в Copilot','Покрокові інструкції і схеми екранів','Тест асистента з п’яти запитів']],
+   ['Інструкція, яка справді працює',['Сім блоків доброї інструкції','Готовий шаблон і приклади «до» та «після»','Слова-пастки і цикл покращення']],
+   ['Знання для асистента',['Які файли давати і які — ніколи','Як підготувати файл за 20 хвилин','Актуальність, тест знань і оновлення']],
+   ['Збираємо асистентів для Viatec',['«Відповідач за FAQ», «Помічник з КП», «Наставник новачка»','Перевірка і поширення в команді']]];
+  main.innerHTML=`<section class="hero"><div><div class="ey">Академія Viatec · ШІ в роботі</div><h1>ШІ-асистенти: які, навіщо і як</h1><p>Перестаньте щоразу пояснювати ШІ одне й те саме. Навчіться один раз налаштувати помічника — і він працюватиме за правилами Viatec у кожній розмові.</p><div class="hbtns"><a class="go big" href="#l1">Почати навчання</a><button class="ghost lt" type="button" id="fs2">На весь екран</button></div></div>
+  <div class="chat"><p class="msg me">Підготуй відповідь клієнту про гарантію</p><p class="msg">Беру ваш регламент і шаблон листа. Якої моделі стосується питання?</p><p class="msg">Ось чернетка до 120 слів, без обіцянок поза регламентом.</p></div></section>
+  <div class="facts"><div><b>5</b><span>уроків</span></div><div><b>40–60 хв</b><span>на урок з практикою</span></div><div><b>0 грн</b><span>лише безкоштовні сервіси</span></div><div><b>Без коду</b><span>і без відео — текст, вправи, квізи</span></div></div>
+  <section class="hs"><h2>Про що курс</h2><div class="g2"><p>ШІ-асистент — це той самий ChatGPT, Claude, Gemini чи Copilot, але налаштований під одну вашу задачу: він має постійну інструкцію і ваші файли. Ви один раз пояснюєте правила — а далі отримуєте відповіді у потрібному форматі, тоні й за регламентами компанії.</p><p>Курс веде від ідеї до робочого помічника: як зрозуміти, чи потрібен асистент, де його зробити безкоштовно, як написати інструкцію, що не вигадує, і які файли йому давати. Кожен урок закінчується практикою на вашій власній задачі.</p></div></section>
+  <section class="hs"><h2>Для кого</h2><div class="who"><div><b>Співробітники Viatec</b>продажі, техпідтримка, маркетинг, логістика, офіс, навчання — усі, хто повторює одні й ті самі задачі щотижня.</div><div><b>Партнери Viatec</b>інсталятори та дилери, які хочуть швидше готувати відповіді клієнтам і пропозиції.</div><div><b>Новачки в ШІ</b>достатньо вміти користуватися чатом. Корисно, але не обов’язково, мати за плечима курс «ШІ-грамотність».</div></div></section>
+  <section class="hs"><h2>Що ви отримаєте</h2><div class="who"><div><b>Власного асистента</b>налаштованого під вашу задачу й перевіреного тестом.</div><div><b>Шаблон інструкції</b>із семи блоків — для будь-якої платформи.</div><div><b>Паспорт асистента</b>щоб переносити помічника між сервісами за 10 хвилин.</div><div><b>Правила безпеки</b>що можна давати ШІ, а що — ніколи.</div></div></section>
+  <section class="hs"><h2>Програма</h2><div class="plan">${prog.map((p,i)=>{const l=M[i];return `<${l?'a href="#l'+(i+1)+'"':'div'} class="pl${l?'':' off'}"><span class="pn">${i+1}</span><div><h3>${esc(p[0])}</h3><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><span class="ps">${l?(S.done[i+1]?'Пройдено':'Відкрити →'):'Скоро'}</span></${l?'a':'div'}>`}).join('')}</div></section>
+  <section class="hs"><h2>Як проходити</h2><div class="how"><div><b>1. Читайте урок</b><br>Текст, приклади і таблиці. Меню ліворуч показує, де ви зараз.</div><div><b>2. Робіть вправи</b><br>Спершу самі, потім «Показати відповідь».</div><div><b>3. Виконайте практику</b><br>Позначайте кроки галочками — вони запам’ятовуються в цьому браузері.</div><div><b>4. Пройдіть ШІ-квіз</b><br>4 з 5 правильних — урок зараховано.</div></div></section>
+  <div class="cta"><h2>Готові спробувати?</h2><p>Перший урок — 40 хвилин, і в кінці у вас буде паспорт першого асистента.</p><a class="go big" href="#l1">Почати навчання</a></div>`;
+  $('#fs2').onclick=fsToggle;
+  scrollTo(0,0);
+}
+function lesson(n){
+  const l=M.find(x=>x.n===n);if(!l)return home();
+  nav(n);
+  const tpl=document.getElementById('L'+n).innerHTML;
+  main.innerHTML=`<header class="lhead"><div class="ey">${l.num} з 5 · Курс «ШІ-асистенти»</div><h1>${esc(l.title)}</h1><p>${l.lead}</p></header>${tpl}`+quiz(n)+
+   `<div class="lnav">${n>1?`<a class="ghost" href="#l${n-1}">← ${M[n-2].num}</a>`:'<a class="ghost" href="#home">← Про курс</a>'}${n<4?`<a class="go v" href="#l${n+1}">${M[n].num}: ${esc(M[n].title)} →</a>`:'<span class="ghost">Урок 5 — скоро</span>'}</div>`;
+  // ids, tables, copy buttons, practice
+  const sub=$('#sub');const blks=[...main.querySelectorAll('.blk')];
+  blks.forEach((b,i)=>{b.id=`l${n}-${b.dataset.id}`;const e=b.querySelector('.eyebrow'),h=b.querySelector('h2');const t=(e?e.textContent:h?h.textContent:'Розділ').replace(/\s+/g,' ').trim();sub.insertAdjacentHTML('beforeend',`<li><a href="#${b.id}" data-t="${b.id}">${esc(t)}</a></li>`)});
+  sub.insertAdjacentHTML('beforeend',`<li><a href="#l${n}-quiz" data-t="l${n}-quiz">ШІ-квіз</a></li>`);
+  main.querySelectorAll('table.t').forEach(t=>{const w=document.createElement('div');w.className='scroll';t.before(w);w.append(t)});
+  main.querySelectorAll('.prompt').forEach(p=>{const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='Копіювати';b.onclick=()=>{const c=p.cloneNode(true);c.querySelector('.cp')?.remove();c.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));navigator.clipboard?.writeText(c.textContent.trim()).then(()=>{b.textContent='Скопійовано'},()=>{b.textContent='Не вдалося'})};p.append(b)});
+  main.querySelectorAll('.practice .srow').forEach((r,i)=>{const k=`l${n}-${i}`;r.tabIndex=0;r.setAttribute('role','checkbox');const set=()=>{r.classList.toggle('ok',!!S.chk[k]);r.setAttribute('aria-checked',!!S.chk[k]);r.querySelector('.n').textContent=S.chk[k]?'✓':i+1};set();const t=()=>{S.chk[k]=!S.chk[k];save();set()};r.onclick=t;r.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});
+  main.querySelectorAll('.practice .steps').forEach(s=>s.insertAdjacentHTML('beforebegin','<p class="hint">Натискайте на крок, щоб позначити його виконаним.</p>'));
+  bindQuiz(n);
+  if(spy)spy.disconnect();
+  spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){sub.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.dataset.t===e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+  blks.forEach(b=>spy.observe(b));spy.observe($('#l'+n+'-quiz'));
+  scrollTo(0,0);
+}
+function quiz(n){return `<section class="quiz" id="l${n}-quiz"><h2>ШІ-квіз до уроку ${n}</h2><p class="hint">5 питань. Відповідь можна дати один раз. 4 правильні — урок зараховано.</p>${Q[n-1].map((q,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${esc(q[0])}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="ex"></div></div>`).join('')}<div class="res" id="res${n}"></div></section>`}
+function bindQuiz(n){
+  let ok=0,ans=0;const res=$('#res'+n);
+  main.querySelectorAll(`#l${n}-quiz .q`).forEach(qe=>{const q=Q[n-1][qe.dataset.i];
+    qe.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,good=j===q[2];
+      qe.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add('right')});
+      if(!good)b.classList.add('wrong');const ex=qe.querySelector('.ex');ex.className='ex show'+(good?'':' bad2');ex.innerHTML=`<b>${good?'Правильно!':'Не зовсім.'}</b> ${esc(q[3])}`;
+      ans++;if(good)ok++;
+      if(ans===5){if(ok>=4){S.done[n]=true;save();nav(n);res.innerHTML=`Результат: ${ok} з 5. Урок зараховано!`;}else res.innerHTML=`Результат: ${ok} з 5. Потрібно 4 — перечитайте урок і <button class="ghost" type="button" id="again">спробуйте ще раз</button>`;
+        const a=$('#again');if(a)a.onclick=()=>lesson(n);rebuildSub(n)}
+    })})
+}
+function rebuildSub(n){}
+function route(){const h=location.hash.slice(1);const m=h.match(/^l(\d)(?:-.+)?$/);
+  if(m){const n=+m[1];if(main.dataset.cur!=='l'+n){main.dataset.cur='l'+n;lesson(n)}if(h.includes('-')){const t=document.getElementById(h);if(t)t.scrollIntoView()}}
+  else{main.dataset.cur='home';home()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go}});
+$('#msel').onchange=e=>{location.hash=e.target.value};
+function fsToggle(){const d=document.documentElement;try{if(document.fullscreenElement){document.exitFullscreen()}else{const p=d.requestFullscreen?.();p&&p.catch(()=>window.open(location.href,'_blank'))}}catch(e){window.open(location.href,'_blank')}}
+$('#fs').onclick=fsToggle;
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
